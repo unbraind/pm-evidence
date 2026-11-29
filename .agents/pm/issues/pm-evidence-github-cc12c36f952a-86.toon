@@ -6,10 +6,11 @@ status: closed
 priority: 2
 tags[2]: "gh:unbraind/pm-evidence#86","github_author:unbraind"
 created_at: "2026-11-27T10:54:17Z"
-updated_at: "2026-11-28T11:39:34.039Z"
+updated_at: "2026-11-29T11:52:03.622Z"
 closed_at: "2026-11-27T17:27:46Z"
 completed_at: "2026-11-27T17:27:46Z"
 author: pm-github
+release: v2026.11.27
 comments[11]{created_at,author,text}:
   "2026-11-27T12:30:35.562Z",codex-agent,"Re-recording branch evidence after adopting the gated sync's item records wholesale (history is a byte-identical prefix-extension of main's; no lines spliced). Reproduction: the retired heading regex measured 1.7s at 800 hostile chars, 13.1s at 1600 (~n^2.8), extrapolating to hours for a 50,000-char line; the retired JSON tokenizer measured linear on every adversarial probe (1MB escaped string 0.03ms, 500k escape pairs 0.2ms, 1MB whitespace 220ms), so alert 1 is a CodeQL false positive on the model, and the tokenizer was still rewritten regex-free so linearity is provable by construction and the alert closes mechanically. Design: headingLines() single-pass per-line parser shared by paragraph() and sectionPath(), byte-identical to the retired regex (curated corpus plus 400 seeded random documents; exact lazy-title and CR-swallow span semantics), and a regex-free JSON scanner with JSON.parse still decoding object keys."
   "2026-11-27T12:30:38.762Z",codex-agent,"Revert proofs: with both changed source files reverted to origin/main, heading-parity.test.ts fails to load (missing headingLines export) and json-spans-linear.test.ts fails exactly once with the hostile-budget test measuring 1831.9ms on the retired tokenizer against its 400ms budget; restored, 7/7 pass. The repo revert harness carries the finer-grained linear heading scan control (retired regex restored by function mutation: exactly one failing test, the 800-space probe at ~1700ms against its 100ms budget, sources restored byte-identically). A JSON-whitespace harness control was withdrawn: the retired loop is also linear, so a timing control straddles the budget under JIT variance (measured 868ms and 1831ms on different runs); the file-level proof stands instead."
@@ -62,7 +63,7 @@ github_closed_at: "2026-11-27T17:27:46Z"
 github_created_at: "2026-11-27T10:54:17Z"
 github_link_only: false
 github_number: 86
-github_release: ""
+github_release: v2026.11.27
 github_state: closed
 github_state_reason: completed
 github_updated_at: "2026-11-27T17:27:46Z"
