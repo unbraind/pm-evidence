@@ -6,8 +6,20 @@ status: open
 priority: 2
 tags[2]: "gh:unbraind/pm-evidence#87","github_author:unbraind"
 created_at: "2026-11-27T11:58:30Z"
-updated_at: "2026-11-27T12:09:24.284Z"
+updated_at: "2026-11-30T22:11:16.234Z"
 author: pm-github
+comments[3]{created_at,author,text}:
+  "2026-11-30T22:05:59.445Z",codex-agent,"Issue review and reproduction: the original pm-evidence ATX regex exceeded a 500 ms child deadline on a 3,204-character line. Current headingLines, select and sectionPath returned the expected title, paragraph and ancestry in 97 ms combined. Issue #86 already replaced that regex. The selectors, command handlers and shipped entrypoints share the fixed parser. The issue #87 source matches live in pm-todos and pm-changelog. I will record their current status and the package-owned follow-up here."
+  "2026-11-30T22:07:03.239Z",codex-agent,"Scope audit at pm-evidence 4e0c4f6: headingLines in src/selectors.ts is the single ATX parser for paragraph selection and section ancestry. The evidence command and SDK routes carry the results into JSON and TOON. The source and committed dist entrypoints share that implementation. The existing heading-parity tests cover literal parsing, long inputs, and the historical regex negative control. No sibling heading regex remains in this component. On current sibling main, pm-todos index.ts:185 is anchored with disjoint whitespace and title boundaries and has behavior and growth tests in test/formats.test.ts. pm-changelog src/generator.ts uses explicit thematic scans. Its check-drift.ts fence closer and thematic-break alternative remain preventive candidates with disjoint character classes. Current expression probes classified six matching and rejecting shapes correctly at three sizes up to 327,681 characters. Filed https://github.com/unbraind/pm-changelog/issues/406 for the remaining package-owned work."
+  "2026-11-30T22:10:44.386Z",codex-agent,"Typecheck and lint passed (2/2) through the pinned linked-test runner. Node and Bun both passed a direct 50,004-character smoke probe of the shipped heading parser. The original regex timeout is a historical negative control. This tracker-only change has no new function to revert, so the pm-changelog scanner rewrite and its function-only parity/timing revert proof remain open under unbraind/pm-changelog#406. The package source, tests and thresholds were left intact. Returning this item to open and releasing the claim."
+files[2]{path,scope,note}:
+  src/selectors.ts,project,Shared linear ATX parser audited on main
+  test/heading-parity.test.ts,project,Existing parity and historical timing controls
+tests[2]{command,scope,provenance{author,created_at,source_kind,source_ref}}:
+  npm run typecheck,project,codex-agent,"2026-11-30T22:08:05.614Z",local_mutation,fix/linear-heading-regexes
+  npm run lint,project,codex-agent,"2026-11-30T22:08:17.325Z",local_mutation,fix/linear-heading-regexes
+docs[1]{path,scope,note}:
+  README.md,project,User-facing heading selector and public package entrypoints
 github_close_reason: ""
 github_closed_at: ""
 github_created_at: "2026-11-27T11:58:30Z"
