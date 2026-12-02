@@ -4,6 +4,7 @@
 
 ### Dependencies
 
+- Bump eslint
 - Bump @types/node from 26.6.6 to 26.6.11 in the dependencies group ([#96](https://github.com/unbraind/pm-evidence/pull/96))
 
 ## 2026.11.29 - 2026-11-29
