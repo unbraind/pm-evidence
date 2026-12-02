@@ -4,7 +4,8 @@
 
 ### Dependencies
 
-- Bump the pm-toolchain group with 3 updates
+- Bump cross-spawn from 7.0.6 to 7.1.2
+- Bump the pm-toolchain group with 3 updates ([#101](https://github.com/unbraind/pm-evidence/pull/101))
 - Bump @types/node from 26.6.6 to 26.6.11 in the dependencies group ([#96](https://github.com/unbraind/pm-evidence/pull/96))
 
 ## 2026.11.29 - 2026-11-29
