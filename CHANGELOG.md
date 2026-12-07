@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026.12.7 - 2026-12-07
+
+### Dependencies
+
+- Bump the dependencies group across 1 directory with 3 updates ([#111](https://github.com/unbraind/pm-evidence/pull/111))
+
 ## 2026.12.5 - 2026-12-05
 
 ### Dependencies
