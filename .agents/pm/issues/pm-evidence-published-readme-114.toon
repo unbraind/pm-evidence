@@ -1,0 +1,51 @@
+id: pm-evidence-published-readme-114
+title: README still says the published package is unreleased
+description: ""
+type: Issue
+status: open
+priority: 2
+tags[1]: "gh:unbraind/pm-evidence#114"
+created_at: "2026-12-08T14:20:48.930Z"
+updated_at: "2026-12-08T14:37:54.284Z"
+author: codex-sol
+comments[2]{created_at,author,text}:
+  "2026-12-08T14:20:53.744Z",codex-sol,"On December 8, 2026, the npm registry latest tag pointed to pm-evidence 2026.12.7. Replace the first-release notice with registry and local dependency activation. Checked the host SDK and Node.js requirements in manifest.json and package.json. Preserve maintainer verification instructions for future releases."
+  "2026-12-08T14:37:51.529Z",codex-sol,"The live 2026.12.7 npm tarball still says the first release is pending. Restoring only README.md from main failed both packed consumer cases at the pending-first-release assertion (0/2). With the corrected README restored, all 34 linked tests passed with zero skips, including the two packed and two Git-pinned npm/Bun consumer journeys. Linked lint, typecheck, and changelog check also passed. The local tarball and scripts-disabled maintainer verification instructions remain. Exact-head PR CI verifies the rest."
+files[2]{path,scope}:
+  README.md,project
+  test/install.acceptance.ts,project
+tests[4]:
+  - command: npm run build && node --test --test-concurrency=2 test/install.acceptance.ts test/release-approval.test.ts
+    scope: project
+    timeout_seconds: 1200
+    provenance:
+      author: codex-sol
+      created_at: "2026-12-08T14:21:22.457Z"
+      source_kind: local_mutation
+      source_ref: docs/published-readme-1208
+  - command: npm run lint
+    scope: project
+    provenance:
+      author: codex-sol
+      created_at: "2026-12-08T14:21:23.973Z"
+      source_kind: local_mutation
+      source_ref: docs/published-readme-1208
+  - command: npm run typecheck
+    scope: project
+    provenance:
+      author: codex-sol
+      created_at: "2026-12-08T14:21:25.230Z"
+      source_kind: local_mutation
+      source_ref: docs/published-readme-1208
+  - command: "npm run changelog:check"
+    scope: project
+    provenance:
+      author: codex-sol
+      created_at: "2026-12-08T14:21:26.645Z"
+      source_kind: local_mutation
+      source_ref: docs/published-readme-1208
+docs[1]{path,scope}:
+  README.md,project
+github_number: 114
+github_url: "https://github.com/unbraind/pm-evidence/issues/114"
+body: ""
