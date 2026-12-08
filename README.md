@@ -2,33 +2,43 @@
 
 Project management = context management. Agents justify Decisions, closes and handoffs with precise fragments. pm-evidence records those citations, checks whether the fragments still say what they said, and lists the context that needs another review. It checks exact evidence freshness; a changed fragment does not prove a Decision false.
 
-This is an unreleased package under local review. Publication requires maintainer approval. The examples below work with a locally packed tarball; registry installs become available after approval.
+`pm-evidence` is published on npm. On December 8, 2026, the registry's
+`latest` tag pointed to [version 2026.12.7](https://www.npmjs.com/package/pm-evidence/v/2026.12.7).
 
-## Install and release approval
+## Install and activate
 
-The first npm release is pending the maintainer's interactive bootstrap. After
-that first publish, the maintainer configures npm trusted publishing for
-`release.yml` and sets the repository variable `PM_RELEASE_APPROVED` to `true`.
-The daily workflow and manual dispatch both require this variable and `main`.
-Publishing uses OIDC with provenance; no stored npm token is needed.
+Use the `@unbrained/pm-cli` host SDK `>=2026.10.23` and Node.js `>=22.18.0`.
+Built-in file and JSON reads require Linux with accessible procfs descriptor
+links and fail closed on unsupported platforms.
 
-Once published, install the package and compatible pm host, then activate the
-extension in an initialized pm project:
+Run activation commands from an initialized pm project (`pm init`).
+With a compatible host already installed, activate directly from the registry:
 
 ```sh
-npm install pm-evidence @unbrained/pm-cli
-npx --no-install pm package install ./node_modules/pm-evidence
-
-bun add pm-evidence @unbrained/pm-cli
-bunx --bun --no-install pm package install ./node_modules/pm-evidence
-
 pm package install npm:pm-evidence
 pm evidence --help
 ```
 
-The package exports its SDK through `main` and `types` and registers commands
-with pm. It has no standalone `bin`: use `npx pm` or `bunx --bun pm` through
-the installed host. npm/Bun dependency installation alone does not activate it.
+To install both packages as local dependencies, then activate the extension,
+choose npm or Bun:
+
+```sh
+npm install "@unbrained/pm-cli@>=2026.10.23" pm-evidence
+npx --no-install pm package install ./node_modules/pm-evidence
+
+bun add "@unbrained/pm-cli@>=2026.10.23" pm-evidence
+bunx --bun --no-install pm package install ./node_modules/pm-evidence
+```
+
+To run the host without adding it as a project dependency, use npx or bunx:
+
+```sh
+npx --package "@unbrained/pm-cli@>=2026.10.23" pm package install npm:pm-evidence
+bunx --bun --package "@unbrained/pm-cli@>=2026.10.23" pm package install npm:pm-evidence
+```
+
+`pm-evidence` exports an SDK and has no standalone executable. Run npx or bunx
+against the pm host. Installing the npm package alone does not activate it.
 
 `resolveFragmentText(sourceText, citation.descriptor)` resolves current fragment
 text through the same exact resolver as `check`, without I/O, tracker writes or
@@ -39,9 +49,9 @@ large integers, exponent spelling, escapes, whitespace and own `__proto__` keys.
 It throws `EvidenceError` with a remedy for invalid or unresolved requests.
 This pure SDK operation works without Git. Retained originals still use `replay`.
 
-## Install
+## Test a locally packed build
 
-Requires Node 22.18+ and pm 2026.10.23+. Built-in file/JSON reads require Linux with accessible procfs descriptor links and fail closed on unsupported platforms; no weaker path-only mode is enabled. From this checkout:
+To verify a build from this checkout instead of the published package:
 
 ```sh
 npm ci
@@ -301,7 +311,3 @@ Every citation, review, retained-byte upgrade and recorded check validates the c
 
 Every workflow job granted write permissions, including CodeQL, Dependabot and
 reusable workflow calls, requires the exact repository `unbraind/pm-evidence`.
-The approval variable controls GitHub releases; it does not impose a local npm
-publishing hold. Maintainers run the prepublish checks and authenticate with npm
-for local publication. The first local publish uses `--provenance=false`; daily
-GitHub OIDC releases keep provenance enabled.

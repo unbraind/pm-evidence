@@ -26,6 +26,12 @@ for (const artifact of ['packed', 'git']) for (const manager of ['npm', 'bun']) 
   assert.ok(pack[0].files.every(file => /^(dist\/|manifest\.json$|package\.json$|README\.md$|ARCHITECTURE\.md$|docs\/(?:real-data|record-validation|portable-bundles)\.md$|LICENSE$|CHANGELOG\.md$)/.test(file.path)));
   const tarball = join(root, pack[0].filename);
   assert.equal(`sha512-${createHash('sha512').update(readFileSync(tarball)).digest('base64')}`, pack[0].integrity);
+  if (artifact === 'packed') {
+    const readme = execute(root, 'tar', ['-xOzf', tarball, 'package/README.md'], env);
+    assert.doesNotMatch(readme, /unreleased package|first npm release is pending|once published|registry installs become available after/iu, 'packed README must not describe a pending first release');
+    assert.match(readme, /`pm-evidence` is published on npm/u);
+    assert.match(readme, /pm package install npm:pm-evidence/u);
+  }
   let dependency = `file:${tarball}`;
   if (artifact === 'git') {
     const snapshot = join(root, 'snapshot');
