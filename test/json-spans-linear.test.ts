@@ -26,27 +26,50 @@ test('the string scanner agrees with the retired sticky token on random hostile 
   }
 });
 
-/** Measure one warm run in milliseconds, discarding a cold invocation. */
-function measureMs(run: () => void): number { run(); const began = process.hrtime.bigint(); run(); return Number(process.hrtime.bigint() - began) / 1e6; }
-/** A plain linear character scan of the same bytes, used to normalize scan budgets against runner load. */
-function baselineScan(text: string): number { let count = 0; for (let index = 0; index < text.length; index++) if (text.charCodeAt(index) === 34) count++; return count; }
+/** Warm each input, then take its fastest of five interleaved samples in milliseconds. */
+function minimumSampleMs(runs: readonly (() => void)[], nowMs = () => performance.now()): number[] {
+  for (const run of runs) run();
+  const best = runs.map(() => Infinity);
+  for (let sample = 0; sample < 5; sample++) {
+    for (const [index, run] of runs.entries()) {
+      const began = nowMs();
+      run();
+      const elapsedMs = nowMs() - began;
+      best[index] = Math.min(best[index], elapsedMs);
+    }
+  }
+  return best;
+}
 
-test('the internal-whitespace scan stays near the linear machine baseline', () => {
-  const spaced = '{ ' + ' '.repeat(2_000_000) + '"a"' + ' '.repeat(2_000_000) + ': 1 }';
-  const scanMs = measureMs(() => assert.equal(jsonFragment(spaced, ['a']).text, '1'));
-  const baselineMs = measureMs(() => baselineScan(spaced));
-  assert.ok(scanMs < 5 * baselineMs, `whitespace scan took ${scanMs.toFixed(1)}ms against a ${baselineMs.toFixed(1)}ms linear baseline`);
+/** Measure process CPU time rather than time spent waiting for a shared runner to schedule it. */
+function cpuTimeMs(): number {
+  const { user, system } = process.cpuUsage();
+  return (user + system) / 1000;
+}
+
+test('the internal-whitespace scan scales linearly', () => {
+  const gap = ' '.repeat(16_384);
+  const scans = [64, 128].map(blocks => {
+    // Double both the longest run and the number of short runs inside the array.
+    const spaced = `[${gap.repeat(blocks)}${`${gap}0,`.repeat(blocks)}1]`;
+    const pointer = [String(blocks)];
+    return () => assert.equal(jsonFragment(spaced, pointer).text, '1');
+  });
+  const [smallMs, largeMs] = minimumSampleMs(scans, cpuTimeMs);
+  const ratio = largeMs / smallMs;
+  assert.ok(ratio < 3, `doubling whitespace took ${ratio.toFixed(2)}x as much CPU time (${smallMs.toFixed(1)}ms to ${largeMs.toFixed(1)}ms), expected < 3x`);
 });
 
 test('hostile JSON documents stay within the linear smoke budget', () => {
-  const budget = (label: string, run: () => void, limitMs: number): void => {
-    const elapsedMs = measureMs(run);
-    assert.ok(elapsedMs < limitMs, `hostile ${label} scan took ${elapsedMs.toFixed(1)}ms`);
-  };
-  const escaped = '{ "k": "' + '\\u0041'.repeat(131_000) + '" }';
+  const escapedValue = '"' + '\\u0041'.repeat(131_000) + '"';
+  const escaped = `{ "k": ${escapedValue} }`;
   const numbered = '[' + '9'.repeat(1_000_000) + ']';
-  budget('escaped-string', () => assert.equal(jsonFragment(escaped, ['k']).text, '"' + '\\u0041'.repeat(131_000) + '"'), 1000);
-  budget('digit-run', () => assert.equal(jsonFragment(numbered, []).text.length, 1_000_002), 800);
+  const [escapedMs, numberedMs] = minimumSampleMs([
+    () => assert.equal(jsonFragment(escaped, ['k']).text, escapedValue),
+    () => assert.equal(jsonFragment(numbered, []).text.length, 1_000_002),
+  ]);
+  assert.ok(escapedMs < 1000, `hostile escaped-string scan took ${escapedMs.toFixed(1)}ms`);
+  assert.ok(numberedMs < 800, `hostile digit-run scan took ${numberedMs.toFixed(1)}ms`);
 });
 
 test('truncated literals refuse exactly where the retired alternation did', () => {

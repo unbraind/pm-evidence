@@ -1,0 +1,13 @@
+id: pm-evidence-bundle-descriptor-timing
+title: Investigate the intermittent bundle descriptor race test
+description: "The existing same-size-edit assertion can intermittently report Missing expected rejection. The npm release gate on Node 26.13.0 observed it, and an isolated checkout of unchanged origin/main reproduced it on focused run 7 after six passes. The Bun coverage run passed the same test. Investigate filesystem timestamp assumptions separately from the whitespace timing change."
+type: Issue
+status: open
+priority: 2
+tags[2]: release-gate,testing
+created_at: "2026-12-09T23:09:31.834Z"
+updated_at: "2026-12-09T23:09:34.791Z"
+author: codex-agent
+files[1]{path,scope}:
+  test/bundle-commands.test.ts,project
+body: ""
