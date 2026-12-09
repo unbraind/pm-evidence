@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- Make the linear whitespace timing test robust to shared runners ([pm-evidence-linear-scan-scaling-117](https://github.com/unbraind/pm-evidence/blob/main/.agents/pm/issues/pm-evidence-linear-scan-scaling-117.toon))
+
 ## 2026.12.9 - 2026-12-09
 
 ### Dependencies
