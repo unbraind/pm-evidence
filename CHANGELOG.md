@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- Investigate the intermittent bundle descriptor race test ([pm-evidence-bundle-descriptor-timing](https://github.com/unbraind/pm-evidence/blob/main/.agents/pm/issues/pm-evidence-bundle-descriptor-timing.toon))
+
 ## 2026.12.10 - 2026-12-10
 
 ### Fixed
