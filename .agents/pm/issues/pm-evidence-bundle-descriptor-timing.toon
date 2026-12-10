@@ -6,8 +6,23 @@ status: open
 priority: 2
 tags[2]: release-gate,testing
 created_at: "2026-12-09T23:09:31.834Z"
-updated_at: "2026-12-09T23:09:34.791Z"
+updated_at: "2026-12-10T00:32:59.220Z"
 author: codex-agent
-files[1]{path,scope}:
+comments[6]{created_at,author,text}:
+  "2026-12-09T23:56:51.829Z",codex-agent,"Working from origin/main a178269. Reproducing the focused test under Node 26.13.0 before editing. The descriptor reader compares dev, ino, size, mtimeMs and ctimeMs but does not compare the bytes after the first read."
+  "2026-12-10T00:00:35.270Z",codex-agent,"Red-first on Node 26.13.0 with the unchanged production reader. The same-size-edit-identical-mtime row writes different bytes after the first real read, sets the original mtime with utimes, and holds only the opened descriptor ctime constant to model a coarse filesystem tick. The command resolved instead of rejecting (Missing expected rejection). The existing short-read and distinct-mtime rows passed before that assertion. The planned fix retains the metadata fast rejection and compares a second bounded read on the same descriptor."
+  "2026-12-10T00:02:16.724Z",codex-agent,"Baseline on unmodified a178269 with Node 26.13.0: node --test --test-concurrency=2 test/bundle-commands.test.ts failed 5 of 10 runs (1, 2, 5, 7, 8), each with Missing expected rejection: same-size-edit. Moved the descriptor boundary test to a dedicated file so repeated proofs do not rerun the process-heavy CLI integration case. Revert proof: restoring only src/bundle-commands.ts from a178269 made node --test --test-concurrency=2 test/bundle-descriptor.test.ts exit 1 with Missing expected rejection: same-size-edit-identical-mtime; restoring the fix passed 1 of 1. The verification read must match length and bytes on the same handle. The new short-verification row covers an incomplete second read."
+  "2026-12-10T00:03:55.212Z",codex-agent,"Pinned pm test --run --progress passed the linked descriptor test (1 of 1) using the default schema sandbox. Node 26.13.0 passed npm run typecheck, npm run lint, npm run duplication (0 duplicated lines), and npm run docstring (131 declarations)."
+  "2026-12-10T00:08:47.270Z",codex-agent,"Repeat proof on Node 26.13.0: node --test --test-concurrency=2 test/bundle-descriptor.test.ts passed 100 of 100 without artificial load, then 50 of 50 with four timeout-bounded nice -n 19 burners pinned to distinct cores. Verified all burner processes exited. The full npm test is running separately with at most two workers."
+  "2026-12-10T00:32:55.342Z",codex-agent,"Full-depth npm test passed on Node 26.13.0 (233 passed, 0 failed, 0 cancelled, 0 skipped, 0 todo). The pinned pm test and both repeat loops are green. Next regenerate and check the changelog after releasing the claim, then run npm and Bun release gates on the committed candidate so dist:check can compare pristine compiler output against HEAD."
+files[4]{path,scope}:
+  dist/src/bundle-commands.js,project
+  src/bundle-commands.ts,project
   test/bundle-commands.test.ts,project
+  test/bundle-descriptor.test.ts,project
+tests[1]{command,scope,provenance{author,created_at,source_kind,source_ref}}:
+  node --test --test-concurrency=2 test/bundle-descriptor.test.ts,project,codex-agent,"2026-12-10T00:02:24.580Z",local_mutation,fix/bundle-same-size-edit-race
+docs[2]{path,scope,note}:
+  docs/portable-bundles.md,project,Portable bundle format and validation
+  README.md,project,Portable evidence bundle command contract
 body: ""
