@@ -2,12 +2,17 @@ id: pm-evidence-bundle-descriptor-timing
 title: Investigate the intermittent bundle descriptor race test
 description: "The existing same-size-edit assertion can intermittently report Missing expected rejection. The npm release gate on Node 26.13.0 observed it, and an isolated checkout of unchanged origin/main reproduced it on focused run 7 after six passes. The Bun coverage run passed the same test. Investigate filesystem timestamp assumptions separately from the whitespace timing change."
 type: Issue
-status: open
+status: closed
 priority: 2
 tags[2]: release-gate,testing
 created_at: "2026-12-09T23:09:31.834Z"
-updated_at: "2026-12-10T00:32:59.220Z"
+updated_at: "2026-12-10T02:05:46.544Z"
+closed_at: "2026-12-10T02:05:46.499Z"
+completed_at: "2026-12-10T02:05:46.499Z"
 author: codex-agent
+resolution: Implemented and merged in #121 (480844c).
+expected_result: The change described by this item is on main.
+actual_result: "Merged in #121 as 480844c; checks successful at head d81fc49: CodeQL, codeql, test (22), test (26)."
 comments[6]{created_at,author,text}:
   "2026-12-09T23:56:51.829Z",codex-agent,"Working from origin/main a178269. Reproducing the focused test under Node 26.13.0 before editing. The descriptor reader compares dev, ino, size, mtimeMs and ctimeMs but does not compare the bytes after the first read."
   "2026-12-10T00:00:35.270Z",codex-agent,"Red-first on Node 26.13.0 with the unchanged production reader. The same-size-edit-identical-mtime row writes different bytes after the first real read, sets the original mtime with utimes, and holds only the opened descriptor ctime constant to model a coarse filesystem tick. The command resolved instead of rejecting (Missing expected rejection). The existing short-read and distinct-mtime rows passed before that assertion. The planned fix retains the metadata fast rejection and compares a second bounded read on the same descriptor."
@@ -25,4 +30,5 @@ tests[1]{command,scope,provenance{author,created_at,source_kind,source_ref}}:
 docs[2]{path,scope,note}:
   docs/portable-bundles.md,project,Portable bundle format and validation
   README.md,project,Portable evidence bundle command contract
+close_reason: "Delivered by #121 \"Reject bundle edits hidden by matching timestamps\" (merged as 480844c). Checks successful at the PR head d81fc49: CodeQL, codeql, test (22), test (26)."
 body: ""
