@@ -11,12 +11,16 @@ async function readBundle(path) {
         try {
             const stat = await file.stat();
             requireInput(stat.isFile() && stat.size <= BUNDLE_MAX_BYTES, 'Bundle input must be a regular file of at most 4 MiB');
-            const bytes = Buffer.alloc(BUNDLE_MAX_BYTES + 1);
+            const bytes = Buffer.alloc(stat.size + 1);
             const { bytesRead } = await file.read(bytes, 0, bytes.length, 0);
             requireInput(bytesRead === stat.size, 'Bundle read was incomplete or changed size');
             const after = await file.stat();
             requireInput(JSON.stringify([after.dev, after.ino, after.size, after.mtimeMs, after.ctimeMs]) === JSON.stringify([stat.dev, stat.ino, stat.size, stat.mtimeMs, stat.ctimeMs]), 'Bundle file changed during the read');
+            // Matching timestamps do not rule out an edit within one filesystem tick.
             const content = bytes.subarray(0, bytesRead);
+            const verification = Buffer.alloc(bytesRead + 1);
+            const repeated = await file.read(verification, 0, verification.length, 0);
+            requireInput(repeated.bytesRead === bytesRead && content.equals(verification.subarray(0, bytesRead)), 'Bundle file changed during the read');
             const decoded = new TextDecoder('utf-8', { fatal: true }).decode(content);
             return JSON.parse(decoded);
         }
