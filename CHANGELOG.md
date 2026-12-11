@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Fixed
+
+- Keep schema incompatibility proofs under PM CLI registration refusals ([pm-evidence-schema-registration-refusal](https://github.com/unbraind/pm-evidence/blob/main/.agents/pm/issues/pm-evidence-schema-registration-refusal.toon))
+
 ### Dependencies
 
 - Bump unbraind/pm-ops/.github/workflows/daily-release.yml ([#127](https://github.com/unbraind/pm-evidence/pull/127))
