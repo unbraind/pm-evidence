@@ -6,11 +6,13 @@ status: closed
 priority: 2
 tags[2]: "gh:unbraind/pm-evidence#40","github_author:unbraind"
 created_at: "2026-11-06T11:21:54Z"
-updated_at: "2026-11-26T12:22:55.467Z"
+updated_at: "2026-12-11T16:39:43.778Z"
 closed_at: "2026-11-06T14:20:06Z"
 completed_at: "2026-11-06T14:20:06Z"
 author: pm-github
 release: v2026.11.07
+dependencies[1]{id,kind,created_at,author,source_kind,author_source}:
+  pm-evidence-canonical-source-paths,related,"2026-12-11T16:39:43.763Z",pm-github,"cli:update:dep",detected
 close_reason: "Closed on GitHub as completed on 2026-11-06T14:20:06Z; closing PR https://github.com/unbraind/pm-evidence/pull/42 (\"fix: match affected citations by canonical source paths\")"
 github_close_reason: "Closed on GitHub as completed on 2026-11-06T14:20:06Z; closing PR https://github.com/unbraind/pm-evidence/pull/42 (\"fix: match affected citations by canonical source paths\")"
 github_closed_at: "2026-11-06T14:20:06Z"

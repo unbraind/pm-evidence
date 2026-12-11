@@ -2,14 +2,17 @@ id: pm-evidence-published-readme-114
 title: README still says the published package is unreleased
 description: ""
 type: Issue
-status: open
+status: closed
 priority: 2
 tags[1]: "gh:unbraind/pm-evidence#114"
 created_at: "2026-12-08T14:20:48.930Z"
-updated_at: "2026-12-08T14:37:54.284Z"
+updated_at: "2026-12-11T16:39:44.022Z"
+closed_at: "2026-12-08T15:43:27Z"
+completed_at: "2026-12-08T15:43:27Z"
 author: codex-sol
-comments[2]{created_at,author,text}:
+comments[3]{created_at,author,text}:
   "2026-12-08T14:20:53.744Z",codex-sol,"On December 8, 2026, the npm registry latest tag pointed to pm-evidence 2026.12.7. Replace the first-release notice with registry and local dependency activation. Checked the host SDK and Node.js requirements in manifest.json and package.json. Preserve maintainer verification instructions for future releases."
+  "2026-12-08T14:23:34Z","coderabbitai[bot]","<!-- coderabbit-ai-generated:v1 -->\n\n<!-- This is an auto-generated issue plan by CodeRabbit -->\n<details>\n<summary>🔗 Related PRs</summary>\n<dl>\n<dd>\n<br>\n\nunbraind/pm-evidence#19 - Resolve exact current fragment text through the SDK [merged]\n</dd>\n</dl>\n</details>\n\n---\n<details>\n<summary>📝 Issue Planner</summary>\n<dl>\n<dd>\n<br>\n\n<sub>Check the box below or use the `@coderabbitai plan` command to generate an implementation plan and prompts that you can use with your favorite coding assistant.</sub>\n\n- [ ] <!-- {\"checkboxId\":\"8d4f2b9c-3e1a-4f7c-a9b2-d5e8f1c4a7b9\"} --> Create Plan\n</dd>\n</dl>\n</details>\n\n\n---\n<details>\n<summary> 🧪 Issue enrichment is currently in open beta.</summary>\n<dl>\n<dd>\n<br>\n\n\nYou can configure auto-planning by selecting labels in the issue_enrichment configuration.\n\nTo disable automatic issue enrichment, add the following to your `.coderabbit.yaml`:\n```yaml\nissue_enrichment:\n  auto_enrich:\n    enabled: false\n```\n</dd>\n</dl>\n</details>\n\n💬 Have feedback or questions? Drop into our [discord](https://discord.gg/coderabbit)!\n\n<!-- pm-github:comment:7519954885 -->"
   "2026-12-08T14:37:51.529Z",codex-sol,"The live 2026.12.7 npm tarball still says the first release is pending. Restoring only README.md from main failed both packed consumer cases at the pending-first-release assertion (0/2). With the corrected README restored, all 34 linked tests passed with zero skips, including the two packed and two Git-pinned npm/Bun consumer journeys. Linked lint, typecheck, and changelog check also passed. The local tarball and scripts-disabled maintainer verification instructions remain. Exact-head PR CI verifies the rest."
 files[2]{path,scope}:
   README.md,project
@@ -46,6 +49,14 @@ tests[4]:
       source_ref: docs/published-readme-1208
 docs[1]{path,scope}:
   README.md,project
+github_close_reason: "Closed on GitHub as completed on 2026-12-08T15:43:27Z; closing PR https://github.com/unbraind/pm-evidence/pull/115 (\"Document the published pm-evidence package\")"
+github_closed_at: "2026-12-08T15:43:27Z"
+github_created_at: "2026-12-08T14:20:26Z"
+github_link_only: false
 github_number: 114
+github_release: v2026.12.09
+github_state: closed
+github_state_reason: completed
+github_updated_at: "2026-12-08T15:43:27Z"
 github_url: "https://github.com/unbraind/pm-evidence/issues/114"
 body: ""
