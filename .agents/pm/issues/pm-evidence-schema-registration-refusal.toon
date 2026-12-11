@@ -2,12 +2,17 @@ id: pm-evidence-schema-registration-refusal
 title: Keep schema incompatibility proofs under PM CLI registration refusals
 description: Track the split host and package schema refusal proofs and actionable registration errors for PM Evidence.
 type: Issue
-status: open
+status: closed
 priority: 2
 tags[1]: "gh:unbraind/pm-evidence#123"
 created_at: "2026-12-11T11:47:07.208Z"
-updated_at: "2026-12-11T14:52:40.340Z"
+updated_at: "2026-12-11T16:25:12.762Z"
+closed_at: "2026-12-11T16:25:12.705Z"
+completed_at: "2026-12-11T16:25:12.705Z"
 author: codex-agent
+resolution: Implemented and merged in #128 (f9bda10).
+expected_result: The change described by this item is on main.
+actual_result: "Merged in #128 as f9bda10; checks successful at head dd1d7fe: CodeQL, codeql, test (22), test (26)."
 comments[6]{created_at,author,text}:
   "2026-12-11T11:47:29.709Z",codex-agent,"Classification: test/store.test.ts replaces a populated field with a numeric schema only to prove the package refusal (test-only). Store.register in src/store.ts really registers the string field over existing items (production); cite/mutation and bundle import delegate here. The extension registerItemFields call declares metadata and does not call workspace schema add-field. Confirmed the unchanged store test fails under PM CLI 2026.12.11 before Store.register. The SDK error carries exitCode 4, no machine code or details, and identifies refused items in the host diagnostic."
   "2026-12-11T11:51:06.116Z",codex-agent,"Split host guard and package guard into populated versus fresh projects. The production fixture stores a legacy object whose own toString value prevents host string coercion; numbers alone are coercible and do not test the host refusal. Under 2026.12.11, reverting only the Store.register error mapping with the fixed tests retained produced 2 pass and 1 fail (raw PmCliError instead of EvidenceError); restoring it produced 3 pass and 0 fail. The unchanged original test separately reproduced the prior setup failure (0 pass, 1 fail). The linked test run under the pin passed 3/3."
@@ -22,6 +27,7 @@ tests[1]{command,scope,provenance{author,created_at,source_kind,source_ref}}:
   node --test --test-concurrency=2 test/store.test.ts,project,codex-agent,"2026-12-11T11:50:19.536Z",local_mutation,fix/schema-registration-refusal
 docs[1]{path,scope}:
   ARCHITECTURE.md,project
+close_reason: "Delivered by #128 \"Keep schema-incompatibility proofs working under pm CLI 2026.12.8+ registration refusals (fixes #123)\" (merged as f9bda10). Checks successful at the PR head dd1d7fe: CodeQL, codeql, test (22), test (26)."
 github_number: 123
 github_url: "https://github.com/unbraind/pm-evidence/issues/123"
 body: ""
