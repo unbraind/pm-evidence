@@ -21,6 +21,8 @@ export interface EvidenceExchange<T> {
 }
 /** Registered scalar JSON envelope keeps evidence on native items with SDK history. */
 export declare const FIELDS: SchemaFieldDefinition[];
+/** Map the host's read-compatibility refusal without exposing stored values or other SDK errors. */
+export declare function rethrowEvidenceRegistrationError(error: unknown): never;
 /** Missing fields have a valid first revision without bootstrapping item writes. */
 export declare function state(raw: unknown, owner?: string): EvidenceState;
 /** SDK-only storage, schema, settings and lock-held compare-and-swap operations. */
