@@ -1,0 +1,27 @@
+id: pm-evidence-schema-registration-refusal
+title: Keep schema incompatibility proofs under PM CLI registration refusals
+description: Track the split host and package schema refusal proofs and actionable registration errors for PM Evidence.
+type: Issue
+status: open
+priority: 2
+tags[1]: "gh:unbraind/pm-evidence#123"
+created_at: "2026-12-11T11:47:07.208Z"
+updated_at: "2026-12-11T14:52:40.340Z"
+author: codex-agent
+comments[6]{created_at,author,text}:
+  "2026-12-11T11:47:29.709Z",codex-agent,"Classification: test/store.test.ts replaces a populated field with a numeric schema only to prove the package refusal (test-only). Store.register in src/store.ts really registers the string field over existing items (production); cite/mutation and bundle import delegate here. The extension registerItemFields call declares metadata and does not call workspace schema add-field. Confirmed the unchanged store test fails under PM CLI 2026.12.11 before Store.register. The SDK error carries exitCode 4, no machine code or details, and identifies refused items in the host diagnostic."
+  "2026-12-11T11:51:06.116Z",codex-agent,"Split host guard and package guard into populated versus fresh projects. The production fixture stores a legacy object whose own toString value prevents host string coercion; numbers alone are coercible and do not test the host refusal. Under 2026.12.11, reverting only the Store.register error mapping with the fixed tests retained produced 2 pass and 1 fail (raw PmCliError instead of EvidenceError); restoring it produced 3 pass and 0 fail. The unchanged original test separately reproduced the prior setup failure (0 pass, 1 fail). The linked test run under the pin passed 3/3."
+  "2026-12-11T12:34:58.400Z",codex-agent,"First 2026.12.11 full-depth npm test run reached 234/235. The only failure was the zero-duplication gate, which identified the repeated new host-refusal assertion. Extracted one shared assertion without changing either fixture or source behavior. The locked duplication gate now reports 0 clone pairs and typecheck passes; full-suite verification continues."
+  "2026-12-11T13:14:16.844Z",codex-agent,"Locked PM CLI 2026.11.30: full-depth npm test passed 235/235 with zero failures, skips, cancellations or todos. Final focused regression on 2026.12.11 passed 3/3 after extracting the shared assertion, and the isolated duplication assertion passed 1/1. With only the production catch reverted, the final focused suite again failed 1/3 on the raw host PmCliError; restored mapping passed 3/3."
+  "2026-12-11T13:50:01.824Z",codex-agent,"Disposable copy installed npm i --no-save @unbrained/pm-cli@2026.12.11 and confirmed that version with the committed lock unchanged. Final node --test --test-concurrency=1 test/store.test.ts passed 3/3; corrected full-depth npm test passed 235/235 with zero failures, skips, cancellations or todos. The locked full-depth npm test also passed 235/235. No dependency pins were changed."
+  "2026-12-11T14:52:33.309Z",codex-agent,"Locked release gates passed through npm and Bun at the repository quick test depth and unchanged thresholds. Each release check passed 235/235 tests, 100/100/100/100 coverage across 24 source files, 0 clone pairs, 132 documented declarations, clean production audit, and 4/4 packed/Git consumer journeys. The separate full-depth runs on both CLI versions each passed 235/235."
+files[2]{path,scope}:
+  src/store.ts,project
+  test/store.test.ts,project
+tests[1]{command,scope,provenance{author,created_at,source_kind,source_ref}}:
+  node --test --test-concurrency=2 test/store.test.ts,project,codex-agent,"2026-12-11T11:50:19.536Z",local_mutation,fix/schema-registration-refusal
+docs[1]{path,scope}:
+  ARCHITECTURE.md,project
+github_number: 123
+github_url: "https://github.com/unbraind/pm-evidence/issues/123"
+body: ""
