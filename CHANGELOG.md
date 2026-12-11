@@ -8,9 +8,7 @@
 
 ### Dependencies
 
-- Bump unbraind/pm-ops/.github/workflows/daily-release.yml ([#127](https://github.com/unbraind/pm-evidence/pull/127))
-- Bump actions/setup-node from 7.1.0 to 7.2.0 ([#126](https://github.com/unbraind/pm-evidence/pull/126))
-- Bump unbraind/pm-github/.github/workflows/pm-github-sync.yml ([#125](https://github.com/unbraind/pm-evidence/pull/125))
+- Bump the pm-toolchain group across 1 directory with 3 updates
 
 ## 2026.12.11 - 2026-12-11
 
