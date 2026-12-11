@@ -6,8 +6,8 @@ status: closed
 priority: 2
 tags[1]: "gh:unbraind/pm-evidence#123"
 created_at: "2026-12-11T11:47:07.208Z"
-updated_at: "2026-12-11T16:25:12.762Z"
-closed_at: "2026-12-11T16:25:12.705Z"
+updated_at: "2026-12-11T16:39:43.705Z"
+closed_at: "2026-12-11T16:23:57Z"
 completed_at: "2026-12-11T16:25:12.705Z"
 author: codex-agent
 resolution: Implemented and merged in #128 (f9bda10).
@@ -28,6 +28,14 @@ tests[1]{command,scope,provenance{author,created_at,source_kind,source_ref}}:
 docs[1]{path,scope}:
   ARCHITECTURE.md,project
 close_reason: "Delivered by #128 \"Keep schema-incompatibility proofs working under pm CLI 2026.12.8+ registration refusals (fixes #123)\" (merged as f9bda10). Checks successful at the PR head dd1d7fe: CodeQL, codeql, test (22), test (26)."
+github_close_reason: "Closed on GitHub as completed on 2026-12-11T16:23:57Z; closing PR https://github.com/unbraind/pm-evidence/pull/128 (\"Keep schema-incompatibility proofs working under pm CLI 2026.12.8+ registration refusals (fixes #123)\")"
+github_closed_at: "2026-12-11T16:23:57Z"
+github_created_at: "2026-12-10T08:36:03Z"
+github_link_only: false
 github_number: 123
+github_release: ""
+github_state: closed
+github_state_reason: completed
+github_updated_at: "2026-12-11T16:23:57Z"
 github_url: "https://github.com/unbraind/pm-evidence/issues/123"
 body: ""

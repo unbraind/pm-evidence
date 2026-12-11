@@ -1,0 +1,27 @@
+id: pm-evidence-github-cc12c36f952a-117
+title: Linear-baseline timing test fails on shared runners from a single wall-clock sample
+description: "GH issue #117: https://github.com/unbraind/pm-evidence/issues/117 · author @unbraind · state reason completed · created 2026-12-09T13:53:06Z · updated 2026-12-09T23:24:06Z"
+type: Issue
+status: closed
+priority: 2
+tags[2]: "gh:unbraind/pm-evidence#117","github_author:unbraind"
+created_at: "2026-12-09T13:53:06Z"
+updated_at: "2026-12-11T16:39:43.897Z"
+closed_at: "2026-12-09T23:24:06Z"
+completed_at: "2026-12-09T23:24:06Z"
+author: pm-github
+release: v2026.12.10
+dependencies[1]{id,kind,created_at,author,source_kind,author_source}:
+  pm-evidence-linear-scan-scaling-117,related,"2026-12-11T16:39:43.886Z",pm-github,"cli:update:dep",detected
+close_reason: "Closed on GitHub as completed on 2026-12-09T23:24:06Z; closing PR https://github.com/unbraind/pm-evidence/pull/118 (\"Assert linear scaling instead of a single-sample baseline ratio (fixes #117)\")"
+github_close_reason: "Closed on GitHub as completed on 2026-12-09T23:24:06Z; closing PR https://github.com/unbraind/pm-evidence/pull/118 (\"Assert linear scaling instead of a single-sample baseline ratio (fixes #117)\")"
+github_closed_at: "2026-12-09T23:24:06Z"
+github_created_at: "2026-12-09T13:53:06Z"
+github_link_only: false
+github_number: 117
+github_release: v2026.12.10
+github_state: closed
+github_state_reason: completed
+github_updated_at: "2026-12-09T23:24:06Z"
+github_url: "https://github.com/unbraind/pm-evidence/issues/117"
+body: "`test/json-spans-linear.test.ts` › **the internal-whitespace scan stays near the linear machine baseline** failed on the refreshed release PR #116 (Node 22 job, run 48298940620). A rerun of the failed job passed on the same head.\n\n```\nwhitespace scan took 66.5ms against a 12.8ms linear baseline\n```\n\n## Why it flakes\n\n`measureMs` takes one warm sample for each side. The test asserts `scanMs < 5 * baselineMs`, where the baseline is a different loop measured at a different moment. One GC pause, JIT tier-up or runner preemption during the ~60 ms scan (or a lucky fast baseline) moves the ratio past 5×. Here it was 5.2×, without any algorithmic change. A failure on a release PR blocks the day's release until someone reruns it.\n\n## Suggested direction\n\n- Assert **scaling, not an absolute ratio against another loop**. Time the same scan at n and 2n characters, take the minimum (or median) of several interleaved runs, and assert that the 2n/n ratio stays well below quadratic growth (e.g. < 3 against an expected ~2 for linear, ~4 for quadratic). This still catches a regression to the retired regex's super-linear behaviour.\n- If the baseline comparison stays, use the minimum of ≥5 interleaved samples per side rather than one sample.\n- Keep the 2,000-round differential test and the hostile-document budgets as they are.\n\nAcceptance: the test still fails on revert to a quadratic scanner (demonstrated once in a scratch copy), and 50 consecutive local runs under parallel CPU load pass.\n\n---\n\n### GitHub comments (1)\n\n> **@coderabbitai[bot]** (2026-12-09T13:53:33Z)\n>\n> <!-- coderabbit-ai-generated:v1 -->\n> \n> <!-- This is an auto-generated issue plan by CodeRabbit -->\n> <details>\n> <summary>🔗 Related PRs</summary>\n> <dl>\n> <dd>\n> <br>\n> \n> unbraind/pm-evidence#88 - Parse ATX headings and JSON spans in linear time (CodeQL polynomial-ReDoS) [merged]\n> </dd>\n> </dl>\n> </details>\n> \n> ---\n> <details>\n> <summary>📝 Issue Planner</summary>\n> <dl>\n> <dd>\n> <br>\n> \n> <sub>Check the box below or use the `@coderabbitai plan` command to generate an implementation plan and prompts that you can use with your favorite coding assistant.</sub>\n> \n> - [ ] <!-- {\"checkboxId\":\"8d4f2b9c-3e1a-4f7c-a9b2-d5e8f1c4a7b9\"} --> Create Plan\n> </dd>\n> </dl>\n> </details>\n> \n> \n> ---\n> <details>\n> <summary> 🧪 Issue enrichment is currently in open beta.</summary>\n> <dl>\n> <dd>\n> <br>\n> \n> \n> You can configure auto-planning by selecting labels in the issue_enrichment configuration.\n> \n> To disable automatic issue enrichment, add the following to your `.coderabbit.yaml`:\n> ```yaml\n> issue_enrichment:\n>   auto_enrich:\n>     enabled: false\n> ```\n> </dd>\n> </dl>\n> </details>\n> \n> 💬 Have feedback or questions? Drop into our [discord](https://discord.gg/coderabbit)!"
