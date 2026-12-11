@@ -1,4 +1,4 @@
-import { artifactKey, certifyCompleteListResult, dedupeLinkedArtifacts, getHistoryPath, mutateItem, nowIso, parseAnnotationTextInput, PmClient, readHistoryEntries, readSettings, selectImportAuthor, verifyHistoryEntries } from '@unbrained/pm-cli/sdk';
+import { artifactKey, certifyCompleteListResult, dedupeLinkedArtifacts, EXIT_CODE, getHistoryPath, mutateItem, nowIso, parseAnnotationTextInput, PmClient, readHistoryEntries, readSettings, selectImportAuthor, verifyHistoryEntries } from '@unbrained/pm-cli/sdk';
 import { digest, EvidenceError } from './core.js';
 import { parseCitation, envelope, validateRecord } from './citation-schema.js';
 import { sourceIdentity } from './sources.js';
@@ -32,6 +32,19 @@ async function nativeRevision(workspace, document) {
 }
 /** Registered scalar JSON envelope keeps evidence on native items with SDK history. */
 export const FIELDS = [{ name: 'evidence_state', type: 'string', optional: true }];
+/** Map the host's read-compatibility refusal without exposing stored values or other SDK errors. */
+export function rethrowEvidenceRegistrationError(error) {
+    if (!(error instanceof Error) || !('exitCode' in error) || error.exitCode !== EXIT_CODE.CONFLICT)
+        throw error;
+    // PM CLI 2026.12.11 places its bounded item sample in the message, not structured context.
+    const refusal = /^Field "evidence_state" was not registered: as defined it would leave (\d+) item\(s\) unreadable: (.+)\. Change or set those values first, then register the field\.$/u.exec(error.message);
+    if (refusal === null)
+        throw error;
+    const ids = [...refusal[2].matchAll(/(?:^|, )([\w.-]+) \(/gu)].map(match => match[1]);
+    const more = Number(refusal[1]) - ids.length;
+    const targets = more > 0 ? `${ids.join(', ')} (and ${more} more)` : ids.join(', ');
+    throw new EvidenceError('schema', 'Registering evidence_state would make existing items unreadable', `Correct evidence_state on ${targets}, then retry registration`);
+}
 /** Missing fields have a valid first revision without bootstrapping item writes. */
 export function state(raw, owner) {
     return validateRecord(envelope(raw), owner);
@@ -52,7 +65,7 @@ export class Store {
         const fields = (await this.client.schemaListFields()).fields;
         const field = fields.find(entry => entry.key === 'evidence_state');
         if (field === undefined)
-            await this.client.schemaAddField('evidence_state', { type: 'string', description: 'pm-evidence versioned citation records', author: await this.author() });
+            await this.client.schemaAddField('evidence_state', { type: 'string', description: 'pm-evidence versioned citation records', author: await this.author() }).catch(rethrowEvidenceRegistrationError);
         else if (field.type !== 'string')
             throw new EvidenceError('schema', 'Evidence field has an incompatible type', 'Restore evidence_state as a registered string field');
     }
