@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Security
+
+- Clear the moderate glob advisories in the development dependency graph ([pm-evidence-kzte](https://github.com/unbraind/pm-evidence/blob/main/.agents/pm/tasks/pm-evidence-kzte.toon))
+
 ## 2026.12.12 - 2026-12-12
 
 ### Fixed
