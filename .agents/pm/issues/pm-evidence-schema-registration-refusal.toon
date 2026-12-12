@@ -6,7 +6,7 @@ status: closed
 priority: 2
 tags[1]: "gh:unbraind/pm-evidence#123"
 created_at: "2026-12-11T11:47:07.208Z"
-updated_at: "2026-12-11T16:39:43.705Z"
+updated_at: "2026-12-12T18:03:53.391Z"
 closed_at: "2026-12-11T16:23:57Z"
 completed_at: "2026-12-11T16:25:12.705Z"
 author: codex-agent
@@ -33,7 +33,7 @@ github_closed_at: "2026-12-11T16:23:57Z"
 github_created_at: "2026-12-10T08:36:03Z"
 github_link_only: false
 github_number: 123
-github_release: ""
+github_release: v2026.12.12
 github_state: closed
 github_state_reason: completed
 github_updated_at: "2026-12-11T16:23:57Z"
