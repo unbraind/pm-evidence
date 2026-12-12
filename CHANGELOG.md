@@ -1,14 +1,23 @@
 # Changelog
 
-## Unreleased
+## 2026.12.12 - 2026-12-12
 
 ### Fixed
 
+- README still says the published package is unreleased ([pm-evidence-published-readme-114](https://github.com/unbraind/pm-evidence/blob/main/.agents/pm/issues/pm-evidence-published-readme-114.toon))
 - Keep schema incompatibility proofs under PM CLI registration refusals ([pm-evidence-schema-registration-refusal](https://github.com/unbraind/pm-evidence/blob/main/.agents/pm/issues/pm-evidence-schema-registration-refusal.toon))
+
+### Closed
+
+- Closed: Daily gated issue sync is failing ([pm-evidence-github-cc12c36f952a-109](https://github.com/unbraind/pm-evidence/blob/main/.agents/pm/issues/pm-evidence-github-cc12c36f952a-109.toon))
+- Closed: Linear-baseline timing test fails on shared runners from a single wall-clock sample ([pm-evidence-github-cc12c36f952a-117](https://github.com/unbraind/pm-evidence/blob/main/.agents/pm/issues/pm-evidence-github-cc12c36f952a-117.toon))
 
 ### Dependencies
 
-- Bump the pm-toolchain group across 1 directory with 3 updates
+- Bump the pm-toolchain group across 1 directory with 3 updates ([#112](https://github.com/unbraind/pm-evidence/pull/112))
+- Bump unbraind/pm-ops/.github/workflows/daily-release.yml ([#127](https://github.com/unbraind/pm-evidence/pull/127))
+- Bump actions/setup-node from 7.1.0 to 7.2.0 ([#126](https://github.com/unbraind/pm-evidence/pull/126))
+- Bump unbraind/pm-github/.github/workflows/pm-github-sync.yml ([#125](https://github.com/unbraind/pm-evidence/pull/125))
 
 ## 2026.12.11 - 2026-12-11
 
