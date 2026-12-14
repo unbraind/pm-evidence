@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026.12.14 - 2026-12-14
+
+### Dependencies
+
+- Bump @types/node ([#138](https://github.com/unbraind/pm-evidence/pull/138))
+
 ## 2026.12.13 - 2026-12-13
 
 ### Security
