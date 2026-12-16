@@ -252,6 +252,8 @@ function runC8(root: string, config: CoverageGateConfig, inventory: SourceInvent
     runner.executable,
     [
       runner.script,
+      // Filter and merge raw process counters before loading the next report.
+      "--merge-async",
       "--all",
       "--temp-directory",
       join(root, "coverage", "tmp"),
