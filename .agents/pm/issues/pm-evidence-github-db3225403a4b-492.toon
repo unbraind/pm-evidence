@@ -2,12 +2,17 @@ id: pm-evidence-github-db3225403a4b-492
 title: Use incremental c8 coverage merging in the remaining package gates
 description: "GH issue #492: https://github.com/unbraind/pm-ops/issues/492 · author @unbraind · created 2026-12-14T14:45:54Z · updated 2026-12-14T14:45:54Z"
 type: Issue
-status: open
+status: closed
 priority: 2
 tags[2]: "gh:unbraind/pm-ops#492","github_author:unbraind"
 created_at: "2026-12-14T14:45:54Z"
-updated_at: "2026-12-15T15:37:19.638Z"
+updated_at: "2026-12-16T01:35:10.317Z"
+closed_at: "2026-12-16T01:35:10.283Z"
+completed_at: "2026-12-16T01:35:10.283Z"
 author: pm-github
+resolution: Implemented and merged in #143 (fb7d35e).
+expected_result: The change described by this item is on main.
+actual_result: "Merged in #143 as fb7d35e; checks successful at head 6841646: CodeQL, codeql, test (22), test (26)."
 comments[4]{created_at,author,text}:
   "2026-12-15T15:15:23.967Z",codex-agent,"Scope: pm-evidence pilot only. The npm and Bun release entry points share scripts/coverage-gate.ts, which currently leaves c8 on its synchronous batch merge. Reproduce with a constrained real-c8 fixture and replay one captured V8 corpus in both modes. Keep the existing source inventory, reports, thresholds and test selection."
   "2026-12-15T15:16:46.182Z",codex-agent,"Reproduced before integration on Node v24.19.0 and c8 12.0.0. With only the reporter mode at baseline, the new real-c8 fixture exhausted a 64 MiB old-space budget and failed 0/1. With incremental merge, the same fixture passed 1/1. It removes one of two test files, checks exit 1 and the unchanged branch threshold diagnostic and report cleanup, then restores the file and checks exit 0."
@@ -20,6 +25,7 @@ tests[1]{command,scope,provenance{author,created_at,source_kind,source_ref}}:
   node --test --test-concurrency=2 test/tooling.test.ts,project,codex-agent,"2026-12-15T15:17:03.274Z",local_mutation,perf/c8-incremental-1215
 docs[1]{path,scope,note}:
   docs/ci-tiers.md,project,Coverage and release gate CI topology
+close_reason: "Delivered by #143 \"Merge c8 coverage counters incrementally\" (merged as fb7d35e). Checks successful at the PR head 6841646: CodeQL, codeql, test (22), test (26)."
 github_close_reason: ""
 github_closed_at: ""
 github_created_at: "2026-12-14T14:45:54Z"
