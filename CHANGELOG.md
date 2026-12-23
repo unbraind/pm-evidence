@@ -2,9 +2,13 @@
 
 ## Unreleased
 
+### Fixed
+
+- Authenticate CI release lookups and continue merged releases from their tag ([pm-evidence-ci-token-continuation](https://github.com/unbraind/pm-evidence/blob/main/.agents/pm/issues/pm-evidence-ci-token-continuation.toon))
+
 ### Dependencies
 
-- Bump the dependencies group across 1 directory with 3 updates
+- Bump the dependencies group across 1 directory with 3 updates ([#153](https://github.com/unbraind/pm-evidence/pull/153))
 
 ## 2026.12.23 - 2026-12-23
 
