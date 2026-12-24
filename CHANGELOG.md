@@ -8,6 +8,7 @@
 
 ### Dependencies
 
+- Bump the pm-toolchain group with 2 updates ([#161](https://github.com/unbraind/pm-evidence/pull/161))
 - Bump the dependencies group across 1 directory with 3 updates ([#153](https://github.com/unbraind/pm-evidence/pull/153))
 
 ## 2026.12.23 - 2026-12-23
