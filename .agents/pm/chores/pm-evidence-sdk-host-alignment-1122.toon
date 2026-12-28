@@ -2,15 +2,19 @@ id: pm-evidence-sdk-host-alignment-1122
 title: Adopt pm-cli 2026.11.24 host-aligned SDK behaviour
 description: Part of the SDK migration tracked by pm-cli-website-spus. Preserve the dependency notes from published releases.
 type: Chore
-status: in_progress
+status: closed
 priority: 2
 tags: []
 created_at: "2026-11-24T09:22:52.403Z"
-updated_at: "2026-11-24T13:40:32.434Z"
-assignee: codex-agent
-claim_principal: codex-agent
+updated_at: "2026-12-28T15:17:45.082Z"
+closed_at: "2026-12-28T15:17:45.061Z"
+completed_at: "2026-11-24T15:29:22.000Z"
 author: codex-agent
 acceptance_criteria: "Pin the current first-party toolchain, verify evidence behaviour under the host-aligned SDK, retain dependency notes across all changelog entry points, and pass the package release gates."
+release: v2026.11.24
+resolution: "Duplicate of the entry for this item, which the changelog already lists. The package moved to pm CLI 2026.11.24 or newer, and the full npm and Bun release checks passed on Node.js 22 and 26 on main."
+expected_result: The acceptance criteria of this item are met on main.
+actual_result: "Checked on main on 2026-12-23: https://github.com/unbraind/pm-evidence/actions/runs/48097054710 (checked 2026-12-25)"
 comments[1]{created_at,author,text}:
   "2026-11-24T13:40:32.434Z",codex-agent,"The base already includes the merged toolchain PR #77. On pm-cli 2026.11.24 the full baseline passed 217/217. The older reported Dependabot failure did not reproduce. Native command, budget and SDK evidence tests passed with no application or assertion changes.\n\nThe generator supplies dependency notes by default for qualifying itemless releases. All four package entry points now explicitly include dependency commits so releases with tracked items also receive them. Regeneration retains all 13 published bullets under their original releases and produces 30 total. The flag contract failed when each flag was removed independently and passed after restoration.\n\nThe release workflow tests passed 7/7, the linked pm test passed, and build, typecheck, lint, duplication, identity and privacy, strict health, changelog check and production audit passed. The npm and Bun release checks are queued behind pm-ado to keep the full suites serial.\n\nA separate pre-existing development-only glob advisory is tracked in pm-evidence-c8-glob-advisory. The locked c8 chain is identical on the base and the migration branch, and the production audit has zero findings."
 files[3]{path,scope}:
@@ -21,4 +25,5 @@ tests[1]{command,scope,provenance{author,created_at,source_kind,source_ref}}:
   "node --test --test-concurrency=2 --test-name-pattern=\"retains published dependency updates\" test/release-workflow.test.ts",project,codex-agent,"2026-11-24T09:25:25.368Z",local_mutation,deps/adopt-pm-cli-host-alignment-1122
 docs[1]{path,scope}:
   CHANGELOG.md,project
+close_reason: "Duplicate of the entry for this item, which the changelog already lists. The package moved to pm CLI 2026.11.24 or newer, and the full npm and Bun release checks passed on Node.js 22 and 26 on main."
 body: ""

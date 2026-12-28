@@ -2,8 +2,14 @@
 
 ## Unreleased
 
+### Fixed
+
+- Document or enforce Bun compatibility for the local Git install fixture ([pm-evidence-bun-git-fixture-version](https://github.com/unbraind/pm-evidence/blob/main/.agents/pm/issues/pm-evidence-bun-git-fixture-version.toon)) (recorded late, declared release v2026.10.31)
+
 ### Other
 
+- Adopt the released reusable Daily Release caller ([pm-evidence-release-caller-rollout](https://github.com/unbraind/pm-evidence/blob/main/.agents/pm/tasks/pm-evidence-release-caller-rollout.toon)) (recorded late, declared release v2026.11.15)
+- Use the unbrained commit identity ([pm-evidence-identity-unbrained](https://github.com/unbraind/pm-evidence/blob/main/.agents/pm/chores/pm-evidence-identity-unbrained.toon)) (recorded late, declared release v2026.11.20)
 - Explain every option of pm-evidence in its help ([pm-evidence-option-help](https://github.com/unbraind/pm-evidence/blob/main/.agents/pm/tasks/pm-evidence-option-help.toon))
 
 ## 2026.12.28 - 2026-12-28
