@@ -2,11 +2,20 @@ id: pm-evidence-c8-glob-advisory
 title: Update the c8 development chain for GHSA-3g3m-2fjr-6pw4
 description: "npm audit reports one moderate glob advisory through c8 12.0.0, test-exclude 8.0.0 and glob 13.0.6. The same development-only versions are in the base lockfile. The production audit passes with zero findings. Found while working on pm-evidence-sdk-host-alignment-1122."
 type: Issue
-status: open
+status: closed
 priority: 2
 tags[2]: dev-dependency,security
 created_at: "2026-11-24T10:17:34.159Z"
-updated_at: "2026-11-24T10:17:34.159Z"
+updated_at: "2026-12-28T15:17:36.261Z"
+closed_at: "2026-12-28T15:17:36.246Z"
+completed_at: "2026-12-12T16:37:23.000Z"
 author: codex-agent
 acceptance_criteria: Remove the advisory from the locked development dependency chain and verify that the coverage gate still meets its existing thresholds.
+release: v2026.12.13
+repro_steps: The description and the first comments of this item record how the problem was reproduced before the fix.
+resolution: "Duplicate of pm-evidence-kzte, which the changelog already lists. The development coverage chain moved to glob 14 and passed the existing required CI checks."
+expected_result: The acceptance criteria of this item are met on main.
+actual_result: "Checked on main on 2026-12-23: package.json:158; package-lock.json:2294; .agents/pm/tasks/pm-evidence-kzte.toon"
+close_reason: "Duplicate of pm-evidence-kzte, which the changelog already lists. The development coverage chain moved to glob 14 and passed the existing required CI checks."
+duplicate_of: pm-evidence-kzte
 body: ""

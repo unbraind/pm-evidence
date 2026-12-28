@@ -2,12 +2,18 @@ id: pm-evidence-identity-unbrained
 title: Use the unbrained commit identity
 description: "Apply the 2026-11-19 owner decision to tracked fixtures, documentation, and PM history. Verify identity mapping and package gates."
 type: Chore
-status: open
+status: closed
 priority: 2
 tags: []
 created_at: "2026-11-19T11:32:44.796Z"
-updated_at: "2026-11-19T11:50:15.897Z"
+updated_at: "2026-12-28T15:17:39.281Z"
+closed_at: "2026-12-28T15:17:39.255Z"
+completed_at: "2026-11-19T13:28:07.000Z"
 author: codex-sol
+release: v2026.11.20
+resolution: "Evidence adopted the owner-approved identity and verified the map, tests, tracker health, and changelog."
+expected_result: The acceptance criteria of this item are met on main.
+actual_result: "Checked on main on 2026-12-23: .mailmap:1; .agents/pm/chores/pm-evidence-identity-unbrained.toon"
 comments[3]{created_at,author,text}:
   "2026-11-19T11:32:55.429Z",codex-sol,The owner selected unbrained as the fleet commit name and retained the existing noreply address. Verify package checks and reseal affected PM histories.
   "2026-11-19T11:49:11.355Z",codex-sol,The distribution fixture reached the Git install path with Bun but could not resolve the disposable commit. The same assertions are being checked with a newer Bun release.
@@ -19,4 +25,5 @@ tests[3]{command,scope,timeout_seconds,provenance{author,created_at,source_kind,
   npm run typecheck,project,600,codex-sol,"2026-11-19T11:39:41.131Z",local_mutation,chore/commit-identity-unbrained
   "npm run test:dist:revert",project,600,codex-sol,"2026-11-19T11:40:12.580Z",local_mutation,chore/commit-identity-unbrained
   "npm run identity:check",project,600,codex-sol,"2026-11-19T11:42:14.823Z",local_mutation,chore/commit-identity-unbrained
+close_reason: "Evidence adopted the owner-approved identity and verified the map, tests, tracker health, and changelog."
 body: ""
