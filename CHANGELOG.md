@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Other
+
+- Explain every option of pm-evidence in its help ([pm-evidence-option-help](https://github.com/unbraind/pm-evidence/blob/main/.agents/pm/tasks/pm-evidence-option-help.toon))
+
 ## 2026.12.28 - 2026-12-28
 
 ### Dependencies

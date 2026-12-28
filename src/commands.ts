@@ -44,25 +44,64 @@ export async function runCommand(command: string, ctx: CommandHandlerContext): P
     throw createPmCliExpectedError(`evidence ${refusal.code}: ${refusal.message}. Remedy: ${refusal.remedy}`, { exitCode: refusal.code === 'conflict' ? 3 : 2 });
   }
 }
+/** What each option means. A name that ends in "?" in the list of a command marks an option that it can go without. */
+const OPTIONS = {
+  root: 'Folder that the source paths start from, default the current one',
+  lines: 'Lines of the source as first-last, for example 3-5; choose one of --lines, --heading and --pointer',
+  heading: 'Heading in a Markdown source; cites the first paragraph below it',
+  pointer: 'JSON pointer into a JSON source, for example /policy/name',
+  budget: 'Most tokens of the answer, default 800',
+  'max-bytes': 'Largest source file to read in bytes, default 1048576',
+  'timeout-ms': 'Longest time to read one source in milliseconds, default 5000',
+  changed: 'Path that has changed',
+  depth: 'How many relations to follow from an item, 0 to 16, default 2',
+  citation: 'Id of a citation; pm evidence show lists them',
+  disposition: 'still-valid, re-anchored, superseded or invalid',
+  reason: 'Why, in up to 1000 characters',
+  'expected-revision': 'Revision from your last read; a newer one refuses the write',
+  criterion: 'Exact text of the acceptance criterion',
+  'criterion-revision': 'Revision of the criterion; pm evidence criteria shows it',
+  consent: 'granted or revoked',
+  out: 'New JSON file to write; an existing one is refused',
+  item: 'Id of the item that the bundle is for',
+} as const;
+/** What each switch does. */
+const SWITCHES = {
+  retain: 'Keep the cited text itself, so that a later check can show what changed',
+  diff: 'Show the changed parts of the cited text',
+  'read-only': 'Do not record the result on the item',
+  authorize: 'Confirm that this item may receive the bundle',
+  preview: 'Show what would be written, and write nothing',
+} as const;
+/** What each argument means. */
+const ARGUMENTS = {
+  item: 'Id of the item that holds the evidence',
+  items: 'Ids of items; without any, every item with evidence',
+  source: 'Path of the source file, below --root',
+  bundle: 'JSON file that pm evidence bundle-export wrote',
+} as const;
 /** Register thin commands and their package-owned schema field in the native host. */
 export function register(api: ExtensionApi): void {
   api.registerItemFields(FIELDS);
   const definitions = [
-    ['cite', ['item', 'source'], ['root', 'lines', 'heading', 'pointer'], ['retain'], 'Record an exact source fragment', 'pm evidence cite decision-id README.md --lines 3-5'],
-    ['check', ['items'], ['root', 'budget', 'max-bytes', 'timeout-ms'], ['diff', 'read-only'], 'Verify citations with one snapshot per source and read counts', 'pm evidence check decision-id --budget 800 --read-only'],
-    ['affected', [], ['root', 'budget', 'changed', 'depth', 'max-bytes', 'timeout-ms'], [], 'List context requiring explicit evidence review', 'pm evidence affected --changed README.md --depth 2'],
-    ['review', ['item'], ['root', 'citation', 'disposition', 'reason', 'expected-revision', 'lines', 'heading', 'pointer'], [], 'Record an idempotent fenced review observation', 'pm evidence review decision-id --citation ev-id --disposition still-valid --reason "Reviewed"'],
+    ['cite', ['item', 'source'], ['root?', 'lines?', 'heading?', 'pointer?'], ['retain'], 'Record an exact source fragment', 'pm evidence cite decision-id README.md --lines 3-5'],
+    ['check', ['items'], ['root?', 'budget?', 'max-bytes?', 'timeout-ms?'], ['diff', 'read-only'], 'Verify citations with one snapshot per source and read counts', 'pm evidence check decision-id --budget 800 --read-only'],
+    ['affected', [], ['root?', 'budget?', 'changed?', 'depth?', 'max-bytes?', 'timeout-ms?'], [], 'List context requiring explicit evidence review', 'pm evidence affected --changed README.md --depth 2'],
+    ['review', ['item'], ['root?', 'citation', 'disposition', 'reason', 'expected-revision?', 'lines?', 'heading?', 'pointer?'], [], 'Record an idempotent fenced review observation', 'pm evidence review decision-id --citation ev-id --disposition still-valid --reason "Reviewed"'],
     ['show', ['item'], [], [], 'Show citations and their last checks', 'pm evidence show decision-id'],
     ['bind', ['item'], ['citation', 'criterion', 'criterion-revision'], [], 'Bind a citation to an exact current criterion revision', 'pm evidence bind decision-id --citation ev-id --criterion "Expected outcome" --criterion-revision sha256'],
-    ['criteria', ['items'], ['root', 'budget', 'max-bytes', 'timeout-ms'], [], 'Read criterion revision and source support facts without asserting truth', 'pm evidence criteria decision-id --root . --budget 800'],
+    ['criteria', ['items'], ['root?', 'budget?', 'max-bytes?', 'timeout-ms?'], [], 'Read criterion revision and source support facts without asserting truth', 'pm evidence criteria decision-id --root . --budget 800'],
     ['bundle-target', ['item'], [], [], 'Read the native revision for explicit bundle authorization', 'pm evidence bundle-target decision-id'],
     ['bundle-consent', ['item'], ['citation', 'expected-revision', 'consent'], [], 'Grant or revoke sharing permission for selected retained citations', 'pm evidence bundle-consent decision-id --citation ev-id --expected-revision sha256 --consent granted'],
     ['bundle-export', ['item'], ['citation', 'out'], [], 'Export only explicitly selected retained citations to a new JSON file', 'pm evidence bundle-export decision-id --citation ev-id --out selected.json'],
     ['bundle-import', ['bundle'], ['item', 'expected-revision'], ['authorize', 'preview'], 'Validate and atomically import artifacts into an authorized current item', 'pm evidence bundle-import selected.json --item decision-id --expected-revision sha256 --authorize'],
-    ['bundle-inspect', ['bundle'], ['item', 'expected-revision', 'budget'], ['authorize'], 'Validate the whole bundle and inspect compact metadata for an authorized target', 'pm evidence bundle-inspect selected.json --item decision-id --expected-revision sha256 --authorize'],
+    ['bundle-inspect', ['bundle'], ['item', 'expected-revision', 'budget?'], ['authorize'], 'Validate the whole bundle and inspect compact metadata for an authorized target', 'pm evidence bundle-inspect selected.json --item decision-id --expected-revision sha256 --authorize'],
   ] as const;
   for (const [name, args, strings, booleans, description, example] of definitions) {
-    const flags: FlagDefinition[] = [...strings.map(flag => ({ long: `--${flag}`, description: `${flag} (example: ${example})`, value_type: 'string' as const, value_name: flag, repeatable: flag === 'changed' || (flag === 'citation' && ['bundle-consent', 'bundle-export'].includes(name)) })), ...booleans.map(flag => ({ long: `--${flag}`, description: `${flag} (example: ${example} --${flag})`, value_type: 'boolean' as const }))];
-    api.registerCommand(defineCommand({ name: `evidence ${name}`, description, intent: 'Project management = context management: evidence freshness for agents', arguments: args.map(arg => ({ name: arg, description: `${arg} (example: ${example})`, required: !['check', 'criteria'].includes(name), variadic: ['check', 'criteria'].includes(name) })), flags, examples: [example], run: ctx => runCommand(name, ctx) }));
+    const flags: FlagDefinition[] = [...strings.map(entry => {
+      const flag = entry.replace('?', '') as keyof typeof OPTIONS, repeatable = flag === 'changed' || (flag === 'citation' && ['bundle-consent', 'bundle-export'].includes(name));
+      return { long: `--${flag}`, description: repeatable ? `${OPTIONS[flag]}; can be repeated` : OPTIONS[flag], value_type: 'string' as const, value_name: flag, repeatable, required: flag === entry };
+    }), ...booleans.map(flag => ({ long: `--${flag}`, description: SWITCHES[flag], value_type: 'boolean' as const }))];
+    api.registerCommand(defineCommand({ name: `evidence ${name}`, description, intent: 'Project management = context management: evidence freshness for agents', arguments: args.map(arg => ({ name: arg, description: ARGUMENTS[arg], required: !['check', 'criteria'].includes(name), variadic: ['check', 'criteria'].includes(name) })), flags, examples: [example], run: ctx => runCommand(name, ctx) }));
   }
 }
