@@ -1,12 +1,14 @@
 id: pm-evidence-github-cc12c36f952a-87
 title: "Follow-up: harden sibling heading-regex shapes flagged by the same CodeQL polynomial model (pm-todos, pm-changelog)"
-description: "GH issue #87: https://github.com/unbraind/pm-evidence/issues/87 · author @unbraind · created 2026-11-27T11:58:30Z · updated 2026-11-27T11:58:30Z"
+description: "GH issue #87: https://github.com/unbraind/pm-evidence/issues/87 · author @unbraind · state reason completed · created 2026-11-27T11:58:30Z · updated 2026-12-28T22:00:26Z"
 type: Issue
-status: open
+status: closed
 priority: 2
 tags[2]: "gh:unbraind/pm-evidence#87","github_author:unbraind"
 created_at: "2026-11-27T11:58:30Z"
-updated_at: "2026-11-30T22:11:16.234Z"
+updated_at: "2026-12-29T11:34:59.798Z"
+closed_at: "2026-12-28T22:00:26Z"
+completed_at: "2026-12-28T22:00:26Z"
 author: pm-github
 comments[3]{created_at,author,text}:
   "2026-11-30T22:05:59.445Z",codex-agent,"Issue review and reproduction: the original pm-evidence ATX regex exceeded a 500 ms child deadline on a 3,204-character line. Current headingLines, select and sectionPath returned the expected title, paragraph and ancestry in 97 ms combined. Issue #86 already replaced that regex. The selectors, command handlers and shipped entrypoints share the fixed parser. The issue #87 source matches live in pm-todos and pm-changelog. I will record their current status and the package-owned follow-up here."
@@ -20,14 +22,15 @@ tests[2]{command,scope,provenance{author,created_at,source_kind,source_ref}}:
   npm run lint,project,codex-agent,"2026-11-30T22:08:17.325Z",local_mutation,fix/linear-heading-regexes
 docs[1]{path,scope,note}:
   README.md,project,User-facing heading selector and public package entrypoints
-github_close_reason: ""
-github_closed_at: ""
+close_reason: "Closed on GitHub as completed on 2026-12-28T22:00:26Z"
+github_close_reason: "Closed on GitHub as completed on 2026-12-28T22:00:26Z"
+github_closed_at: "2026-12-28T22:00:26Z"
 github_created_at: "2026-11-27T11:58:30Z"
 github_link_only: false
 github_number: 87
 github_release: ""
-github_state: open
-github_state_reason: unspecified
-github_updated_at: "2026-11-27T11:58:30Z"
+github_state: closed
+github_state_reason: completed
+github_updated_at: "2026-12-28T22:00:26Z"
 github_url: "https://github.com/unbraind/pm-evidence/issues/87"
-body: "Follow-up to #86. While closing the three pm-evidence polynomial-ReDoS alerts, the fleet was scanned for the same regex shapes over agent-supplied text.\n\nFindings outside this package (not fixed by #86's PR, per scope):\n\n- `pm-todos/index.ts:185` — `HEADER_RE = /^(#{1,6})[ \\t]+(\\S.*)$/`. The title is one greedy pass with no lazy-quantifier tail, so it is linear today, but it is one edit away from the retired pm-evidence shape. Recommend the same linear-scanner treatment when next touched.\n- `pm-changelog/src/check-drift.ts:29` and `:42`, and `pm-changelog/src/generator.ts:1647` — heading and closing-sequence alternations such as `(?:[-*_]\\s*){3,}$` inside line classification. Each is analyzed linear on disjoint alphabets (the same false-positive class as pm-evidence alert #1), but CodeQL's polynomial model can flag them; they currently parse changelog and tracker prose that agents supply.\n\nSuggested action in those packages: either restate the line classifiers as single-pass scanners (as pm-evidence now does) or add measured linearity tests plus a documented dismissal rationale, mirroring the pm-evidence pattern. No CodeQL alert is currently open on those repositories; this is preventive hardening, not an active defect."
+body: "Follow-up to #86. While closing the three pm-evidence polynomial-ReDoS alerts, the fleet was scanned for the same regex shapes over agent-supplied text.\n\nFindings outside this package (not fixed by #86's PR, per scope):\n\n- `pm-todos/index.ts:185` — `HEADER_RE = /^(#{1,6})[ \\t]+(\\S.*)$/`. The title is one greedy pass with no lazy-quantifier tail, so it is linear today, but it is one edit away from the retired pm-evidence shape. Recommend the same linear-scanner treatment when next touched.\n- `pm-changelog/src/check-drift.ts:29` and `:42`, and `pm-changelog/src/generator.ts:1647` — heading and closing-sequence alternations such as `(?:[-*_]\\s*){3,}$` inside line classification. Each is analyzed linear on disjoint alphabets (the same false-positive class as pm-evidence alert #1), but CodeQL's polynomial model can flag them; they currently parse changelog and tracker prose that agents supply.\n\nSuggested action in those packages: either restate the line classifiers as single-pass scanners (as pm-evidence now does) or add measured linearity tests plus a documented dismissal rationale, mirroring the pm-evidence pattern. No CodeQL alert is currently open on those repositories; this is preventive hardening, not an active defect.\n\n---\n\n### GitHub comments (1)\n\n> **@unbraind** (2026-12-28T22:00:25Z)\n>\n> Measured on 2026-12-28 with Node 24, with a million characters of each repeated text that could make the patterns try again (`#`, `# `, tabs, `-`, `- `, `* `, `_` and mixtures, always with an end that does not match):\n> \n> | Pattern | 100,000 characters | 1,000,000 characters |\n> |---|---:|---:|\n> | pm-todos `HEADER_RE` | 0.12 ms | 1.4 ms |\n> | pm-changelog, rule line `(?:[-*_]\\s*){3,}$` | 0.87 ms | 9.4 ms |\n> | pm-changelog, line that continues a list (`check-drift.ts`) | 0.87 ms | 9.3 ms |\n> \n> The time grows with the length, not with its square, so no rewrite is needed. The heading pattern of `check-drift.ts:252` looks at seven characters at most, and the one in `generator.ts` is gone.\n> \n> The same measurement covered all 802 distinct patterns with a repetition in the shipped code of the pm packages. Those that were slow and read text of strangers are repaired: unbraind/pm-memory#218, unbraind/pm-context#349, unbraind/pm-jev#226 and unbraind/pm-github#466."
