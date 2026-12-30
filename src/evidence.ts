@@ -72,7 +72,7 @@ export async function checkCitation(input: unknown, options: CheckOptions, verif
 export async function check(items: readonly string[] = [], options: CheckOptions) {
   verificationInput(items, options);
   const verification = new Verification(options); const settings = verification.options;
-  const store = new Store(settings); const selected = items.length === 0 ? await store.all() : await Promise.all([...new Set(items)].map(async id => (await store.getRaw(id)).item));
+  const store = new Store(settings); const selected = items.length === 0 ? await store.all() : await Promise.all([...new Set(items)].map(async id => (await store.client.get(id, { full: true })).item));
   requireInput(selected.length <= 10_000, 'Check scope exceeds 10000 items; select a smaller batch');
   const rows: CheckRow[] = []; const observed: { item: string; revision: number; raw: unknown; rows: CheckRow[] }[] = [];
   for (const item of selected) {

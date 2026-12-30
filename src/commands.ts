@@ -1,4 +1,4 @@
-import { createPmCliExpectedError } from '@unbrained/pm-cli/sdk';
+import { createPmCliExpectedError, EXIT_CODE, isPmCliExpectedError } from '@unbrained/pm-cli/sdk';
 import { defineCommand } from '@unbrained/pm-cli/sdk/authoring';
 import type { CommandHandlerContext, ExtensionApi, FlagDefinition } from '@unbrained/pm-cli/sdk/authoring';
 import { affected, check, cite, review, show } from './evidence.ts';
@@ -40,7 +40,10 @@ export async function runCommand(command: string, ctx: CommandHandlerContext): P
     if (command === 'show') return await show(text(ctx.args[0]), base);
     throw new EvidenceError('invalid', 'Unknown evidence command', 'Run pm evidence --help');
   } catch (error) {
-    const refusal = error instanceof EvidenceError ? error : new EvidenceError('sdk', 'Evidence operation failed', 'Check tracker health, source access and SDK schema');
+    const native = error instanceof EvidenceError ? error.cause : error;
+    const refusal = isPmCliExpectedError(native) && native.exitCode === EXIT_CODE.NOT_FOUND
+      ? new EvidenceError('missing', native.context.code === 'item_deleted' ? 'Item was deleted' : 'Item was not found', 'Run pm list or pm search in this tracker and retry with an existing item ID')
+      : error instanceof EvidenceError ? error : new EvidenceError('sdk', 'Evidence operation failed', 'Check tracker health, source access and SDK schema');
     throw createPmCliExpectedError(`evidence ${refusal.code}: ${refusal.message}. Remedy: ${refusal.remedy}`, { exitCode: refusal.code === 'conflict' ? 3 : 2 });
   }
 }

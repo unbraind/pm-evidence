@@ -10,7 +10,7 @@ export declare class EvidenceError extends Error {
     /** Safe recovery action for callers. */
     readonly remedy: string;
     /** Construct a safe typed refusal. */
-    constructor(code: EvidenceCode, message: string, remedy: string);
+    constructor(code: EvidenceCode, message: string, remedy: string, options?: ErrorOptions);
 }
 /** Hash exact UTF-8 fragment or source bytes. */
 export declare function digest(value: string): string;

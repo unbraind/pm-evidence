@@ -1,4 +1,4 @@
-import { artifactKey, certifyCompleteListResult, dedupeLinkedArtifacts, EXIT_CODE, getHistoryPath, isPmCliExpectedError, mutateItem, nowIso, parseAnnotationTextInput, PmClient, readHistoryEntries, readSettings, selectImportAuthor, verifyHistoryEntries } from '@unbrained/pm-cli/sdk';
+import { artifactKey, certifyCompleteListResult, dedupeLinkedArtifacts, EXIT_CODE, getHistoryPath, mutateItem, nowIso, parseAnnotationTextInput, PmClient, readHistoryEntries, readSettings, selectImportAuthor, verifyHistoryEntries } from '@unbrained/pm-cli/sdk';
 import type { GetResult, ItemDocument, LinkedArtifact, PmCompleteListResult } from '@unbrained/pm-cli/sdk';
 import type { SchemaFieldDefinition } from '@unbrained/pm-cli/sdk/authoring';
 import type { Citation, CheckRow, EvidenceOptions, EvidenceState } from './types.ts';
@@ -54,14 +54,6 @@ export function rethrowEvidenceRegistrationError(error: unknown): never {
 export function state(raw: unknown, owner?: string): EvidenceState {
   return validateRecord(envelope(raw), owner);
 }
-/** Tell the caller how to recover when the host cannot find a live target. */
-function rethrowMissingItem(error: unknown): never {
-  if (isPmCliExpectedError(error) && error.exitCode === EXIT_CODE.NOT_FOUND) {
-    const message = error.context.code === 'item_deleted' ? 'Item was deleted' : 'Item was not found';
-    throw new EvidenceError('missing', message, 'Run pm list or pm search in this tracker and retry with an existing item ID');
-  }
-  throw error;
-}
 /** SDK-only storage, schema, settings and lock-held compare-and-swap operations. */
 export class Store {
   /** Caller-owned SDK clients support host backends without storage assumptions on reads. */
@@ -85,10 +77,7 @@ export class Store {
   /** Read exact current item metadata and native revision envelope. */
   async get(id: string): Promise<{ item: GetResult['item']; value: EvidenceState; raw: unknown }> { const current = await this.getRaw(id); return { ...current, value: state(current.raw, current.item.id) }; }
   /** Native target read without interpreting individual citation entries. */
-  async getRaw(id: string): Promise<{ item: GetResult['item']; raw: unknown }> {
-    const { item } = await this.client.get(id, { full: true }).catch(rethrowMissingItem);
-    return { item, raw: item.evidence_state };
-  }
+  async getRaw(id: string): Promise<{ item: GetResult['item']; raw: unknown }> { const item = (await this.client.get(id, { full: true })).item; return { item, raw: item.evidence_state }; }
   /** Read, authorize and optionally change evidence inside one SDK lease, including no-op retries. */
   async exchange<T>(id: string, action: (document: ItemDocument, revision: string) => Promise<EvidenceExchange<T>>): Promise<T> {
     const settings = await readSettings(this.options.workspace); const author = await this.author();
@@ -98,9 +87,9 @@ export class Store {
       const change = await action(document, revision);
       result.push(change.result);
       return { changedFields: change.value === undefined ? [] : writeEvidence(document, validateRecord(change.value, document.metadata.id), change.observation ?? 'evidence bundle import', author) };
-    } }).catch(rethrowMissingItem); } catch (error) {
+    } }); } catch (error) {
       if (error instanceof EvidenceError) throw error;
-      throw new EvidenceError('sdk', 'Native bundle exchange failed', 'Check target identity, permissions and tracker health before retrying');
+      throw new EvidenceError('sdk', 'Native bundle exchange failed', 'Check target identity, permissions and tracker health before retrying', { cause: error });
     }
     return result[0];
   }

@@ -61,4 +61,8 @@ test('missing item commands tell the user how to find a valid target', async t =
       assert.ok(result.stderr.includes(`evidence missing: Item was ${message}. Remedy: Run pm list or pm search`), result.stderr);
     }
   }
+  const unavailable = join(f.root, 'file');
+  await writeFile(unavailable, 'Not a directory');
+  const broken = { command: 'evidence cite', pm_root: unavailable, args: ['absent', 'doc.md'], options: { lines: '1-1' }, global: { author: 'fixture' } } as CommandHandlerContext;
+  await assert.rejects(runCommand('cite', broken), /evidence sdk: Evidence operation failed/);
 });
