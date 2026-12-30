@@ -1,0 +1,35 @@
+id: pm-evidence-first-use
+title: Make the pm-evidence first use reproducible
+description: ""
+type: Task
+status: closed
+priority: 2
+tags: []
+created_at: "2026-12-30T00:27:45.139Z"
+updated_at: "2026-12-30T01:24:32.225Z"
+closed_at: "2026-12-30T01:24:27.502Z"
+completed_at: "2026-12-30T01:24:27.502Z"
+author: codex-agent
+resolution: The README starts from an empty project; missing and deleted targets get an answer that says what to do
+expected_result: The acceptance criteria hold
+actual_result: "Own run of all README blocks with the packed package in an empty project: every command works"
+comments[3]{created_at,author,text}:
+  "2026-12-30T00:39:22.337Z",codex-agent,"Published and packed 2026.12.29 activated with npm and Bun in Git and plain projects. The README left the first item, citation ID, criterion revision and recipient authorization to the reader. Wrong and deleted item IDs produced generic SDK errors. Closed items still accept evidence and keep their status, which fits review of past decisions. The complete scan included the custom Experiment type and validation status in a 1,000-item tracker. Two reviewers kept both French and German reasons with Pacific/Auckland set. MCP full-profile pm_run accepts positional arguments in args; core does not offer pm_run."
+  "2026-12-30T00:39:59.257Z",codex-agent,"A disposable baseline with the unchanged source and final test failed 1 of 1 on the generic error. The fixed regression passed 1 of 1 with the pm runner. The targeted commands and concurrent reviewers passed 4 of 4. The revised npm walkthrough ran from an empty project and reported current followed by changed with the old and new passage. Typecheck, build, lint, docstring and duplication gates passed."
+  "2026-12-30T01:10:23.060Z",codex-agent,"Exact-head CI caught that missing-item normalization moved the initial check read onto the recording path and changed the criterion SDK error category. The initial SDK read and error categories are preserved. The CLI alone maps native missing/deleted errors to the lookup remedy. The test/commands.test.ts, test/coalesced-races.test.ts and test/criteria.test.ts targets passed 15 of 15, including all eight recording boundaries and the unrelated host error control."
+files[8]{path,scope}:
+  src/commands.ts,project
+  src/core.ts,project
+  src/criteria.ts,project
+  src/evidence.ts,project
+  src/store.ts,project
+  test/coalesced-races.test.ts,project
+  test/commands.test.ts,project
+  test/criteria.test.ts,project
+tests[1]{command,scope,provenance{author,created_at,source_kind,source_ref}}:
+  "timeout 45s node --test --test-concurrency=1 --test-name-pattern=\"missing item commands\" test/commands.test.ts",project,codex-agent,"2026-12-30T00:39:25.840Z",local_mutation,fix/first-use
+docs[2]{path,scope}:
+  ARCHITECTURE.md,project
+  README.md,project
+close_reason: Checked by the orchestrator with its own tests
+body: ""

@@ -91,7 +91,7 @@ export class Store {
         catch (error) {
             if (error instanceof EvidenceError)
                 throw error;
-            throw new EvidenceError('sdk', 'Native bundle exchange failed', 'Check target identity, permissions and tracker health before retrying');
+            throw new EvidenceError('sdk', 'Native bundle exchange failed', 'Check target identity, permissions and tracker health before retrying', { cause: error });
         }
         return result[0];
     }

@@ -14,7 +14,7 @@ export class EvidenceError extends Error {
   /** Safe recovery action for callers. */
   readonly remedy: string;
   /** Construct a safe typed refusal. */
-  constructor(code: EvidenceCode, message: string, remedy: string) { super(message); this.name = 'EvidenceError'; this.code = code; this.remedy = remedy; }
+  constructor(code: EvidenceCode, message: string, remedy: string, options?: ErrorOptions) { super(message, options); this.name = 'EvidenceError'; this.code = code; this.remedy = remedy; }
 }
 /** Hash exact UTF-8 fragment or source bytes. */
 export function digest(value: string): string { return createHash('sha256').update(value).digest('hex'); }

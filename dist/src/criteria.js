@@ -93,8 +93,8 @@ export async function criterionFacts(items, options) {
     try {
         targets = items.length === 0 ? await store.all() : await Promise.all([...new Set(items)].map(async (id) => (await store.getRaw(id)).item));
     }
-    catch {
-        throw new EvidenceError('sdk', 'Criterion targets could not be read', 'Check target IDs and tracker health before retrying criterion facts');
+    catch (error) {
+        throw new EvidenceError('sdk', 'Criterion targets could not be read', 'Check target IDs and tracker health before retrying criterion facts', { cause: error });
     }
     requireInput(targets.length <= 10_000, 'Criterion target limit exceeded');
     let citations = 0;
