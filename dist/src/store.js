@@ -1,4 +1,4 @@
-import { artifactKey, certifyCompleteListResult, dedupeLinkedArtifacts, EXIT_CODE, getHistoryPath, mutateItem, nowIso, parseAnnotationTextInput, PmClient, readHistoryEntries, readSettings, selectImportAuthor, verifyHistoryEntries } from '@unbrained/pm-cli/sdk';
+import { artifactKey, certifyCompleteListResult, dedupeLinkedArtifacts, EXIT_CODE, getHistoryPath, isPmCliExpectedError, mutateItem, nowIso, parseAnnotationTextInput, PmClient, readHistoryEntries, readSettings, selectImportAuthor, verifyHistoryEntries } from '@unbrained/pm-cli/sdk';
 import { digest, EvidenceError } from './core.js';
 import { parseCitation, envelope, validateRecord } from './citation-schema.js';
 import { sourceIdentity } from './sources.js';
@@ -49,6 +49,14 @@ export function rethrowEvidenceRegistrationError(error) {
 export function state(raw, owner) {
     return validateRecord(envelope(raw), owner);
 }
+/** Tell the caller how to recover when the host cannot find a live target. */
+function rethrowMissingItem(error) {
+    if (isPmCliExpectedError(error) && error.exitCode === EXIT_CODE.NOT_FOUND) {
+        const message = error.context.code === 'item_deleted' ? 'Item was deleted' : 'Item was not found';
+        throw new EvidenceError('missing', message, 'Run pm list or pm search in this tracker and retry with an existing item ID');
+    }
+    throw error;
+}
 /** SDK-only storage, schema, settings and lock-held compare-and-swap operations. */
 export class Store {
     /** Caller-owned SDK clients support host backends without storage assumptions on reads. */
@@ -74,7 +82,10 @@ export class Store {
     /** Read exact current item metadata and native revision envelope. */
     async get(id) { const current = await this.getRaw(id); return { ...current, value: state(current.raw, current.item.id) }; }
     /** Native target read without interpreting individual citation entries. */
-    async getRaw(id) { const item = (await this.client.get(id, { full: true })).item; return { item, raw: item.evidence_state }; }
+    async getRaw(id) {
+        const { item } = await this.client.get(id, { full: true }).catch(rethrowMissingItem);
+        return { item, raw: item.evidence_state };
+    }
     /** Read, authorize and optionally change evidence inside one SDK lease, including no-op retries. */
     async exchange(id, action) {
         const settings = await readSettings(this.options.workspace);
@@ -86,7 +97,7 @@ export class Store {
                     const change = await action(document, revision);
                     result.push(change.result);
                     return { changedFields: change.value === undefined ? [] : writeEvidence(document, validateRecord(change.value, document.metadata.id), change.observation ?? 'evidence bundle import', author) };
-                } });
+                } }).catch(rethrowMissingItem);
         }
         catch (error) {
             if (error instanceof EvidenceError)

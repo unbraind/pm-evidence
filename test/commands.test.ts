@@ -50,3 +50,15 @@ test('in-process command dispatch covers selectors, defaults and typed unexpecte
   await runCommand('review', { ...ctx, options: { root: f.root, citation: receipt.citation, disposition: 're-anchored', reason: 'Explicit pointer replacement', pointer: '' } });
   assert.equal(process.cwd(), original);
 });
+
+test('missing item commands tell the user how to find a valid target', async t => {
+  const f = await tracker(t); await extension(f.workspace);
+  await f.client.delete(f.item);
+  for (const command of ['show', 'check', 'criteria', 'bundle-target']) {
+    for (const [id, message] of [['absent', 'not found'], [f.item, 'deleted']]) {
+      const result = cli(f.root, f.workspace, [command, id]);
+      assert.equal(result.status, 2, result.stderr);
+      assert.ok(result.stderr.includes(`evidence missing: Item was ${message}. Remedy: Run pm list or pm search`), result.stderr);
+    }
+  }
+});
