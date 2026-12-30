@@ -6,10 +6,11 @@ status: closed
 priority: 2
 tags[2]: "gh:unbraind/pm-evidence#87","github_author:unbraind"
 created_at: "2026-11-27T11:58:30Z"
-updated_at: "2026-12-29T11:34:59.798Z"
+updated_at: "2026-12-30T10:46:25.748Z"
 closed_at: "2026-12-28T22:00:26Z"
 completed_at: "2026-12-28T22:00:26Z"
 author: pm-github
+release: v2026.12.30
 comments[3]{created_at,author,text}:
   "2026-11-30T22:05:59.445Z",codex-agent,"Issue review and reproduction: the original pm-evidence ATX regex exceeded a 500 ms child deadline on a 3,204-character line. Current headingLines, select and sectionPath returned the expected title, paragraph and ancestry in 97 ms combined. Issue #86 already replaced that regex. The selectors, command handlers and shipped entrypoints share the fixed parser. The issue #87 source matches live in pm-todos and pm-changelog. I will record their current status and the package-owned follow-up here."
   "2026-11-30T22:07:03.239Z",codex-agent,"Scope audit at pm-evidence 4e0c4f6: headingLines in src/selectors.ts is the single ATX parser for paragraph selection and section ancestry. The evidence command and SDK routes carry the results into JSON and TOON. The source and committed dist entrypoints share that implementation. The existing heading-parity tests cover literal parsing, long inputs, and the historical regex negative control. No sibling heading regex remains in this component. On current sibling main, pm-todos index.ts:185 is anchored with disjoint whitespace and title boundaries and has behavior and growth tests in test/formats.test.ts. pm-changelog src/generator.ts uses explicit thematic scans. Its check-drift.ts fence closer and thematic-break alternative remain preventive candidates with disjoint character classes. Current expression probes classified six matching and rejecting shapes correctly at three sizes up to 327,681 characters. Filed https://github.com/unbraind/pm-changelog/issues/406 for the remaining package-owned work."
@@ -28,7 +29,7 @@ github_closed_at: "2026-12-28T22:00:26Z"
 github_created_at: "2026-11-27T11:58:30Z"
 github_link_only: false
 github_number: 87
-github_release: ""
+github_release: v2026.12.30
 github_state: closed
 github_state_reason: completed
 github_updated_at: "2026-12-28T22:00:26Z"
