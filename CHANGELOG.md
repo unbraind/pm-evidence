@@ -7,6 +7,10 @@
 - Follow-up: harden sibling heading-regex shapes flagged by the same CodeQL polynomial model (pm-todos, pm-changelog) ([pm-evidence-github-cc12c36f952a-87](https://github.com/unbraind/pm-evidence/blob/main/.agents/pm/issues/pm-evidence-github-cc12c36f952a-87.toon))
 - The daily issue sync fails with the pinned pm-github ([pm-evidence-sync-pin-2026-12-29](https://github.com/unbraind/pm-evidence/blob/main/.agents/pm/issues/pm-evidence-sync-pin-2026-12-29.toon))
 
+### Other
+
+- Make the pm-evidence first use reproducible ([pm-evidence-first-use](https://github.com/unbraind/pm-evidence/blob/main/.agents/pm/tasks/pm-evidence-first-use.toon))
+
 ### Dependencies
 
 - Bump the pm-toolchain group with 2 updates ([#172](https://github.com/unbraind/pm-evidence/pull/172))
