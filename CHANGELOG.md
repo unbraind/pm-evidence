@@ -1,10 +1,14 @@
 # Changelog
 
-## Unreleased
+## 2026.12.31 - 2026-12-31
+
+### Closed
+
+- Closed: Daily gated issue sync is failing ([pm-evidence-github-cc12c36f952a-109](https://github.com/unbraind/pm-evidence/blob/main/.agents/pm/issues/pm-evidence-github-cc12c36f952a-109.toon)) (recorded late, declared release v2026.12.12)
 
 ### Dependencies
 
-- Bump the pm-toolchain group with 3 updates
+- Bump the pm-toolchain group with 3 updates ([#177](https://github.com/unbraind/pm-evidence/pull/177))
 
 ## 2026.12.30 - 2026-12-30
 
