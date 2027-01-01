@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "repository": "unbraind/pm-evidence",
-  "baseSha": "ada7a928cff849666a73093b2a328bd9ee42873c",
-  "version": "2026.12.31",
-  "runId": 52913412352,
+  "baseSha": "2b2a47f57f6a86bf0a8455c3a7d1de87e59c446f",
+  "version": "2027.1.1",
+  "runId": 53098513063,
   "runAttempt": 1,
   "configDigest": "742e1bd4061de427ab4a2be788db9821ff279704051ddefa86ed369f98f0a947"
 }

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2027.1.1 - 2027-01-01
+
+### Dependencies
+
+- Bump minimatch from 11.0.12 to 11.0.31 ([#180](https://github.com/unbraind/pm-evidence/pull/180))
+
 ## 2026.12.31 - 2026-12-31
 
 ### Closed
