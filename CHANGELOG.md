@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+### Security
+
+- Use a patched glob in the coverage tool ([pm-evidence-glob-15](https://github.com/unbraind/pm-evidence/blob/main/.agents/pm/chores/pm-evidence-glob-15.toon))
+
+### Dependencies
+
+- Bump unbraind/pm-ops/.github/workflows/daily-release.yml ([#184](https://github.com/unbraind/pm-evidence/pull/184))
+- Bump jscpd ([#183](https://github.com/unbraind/pm-evidence/pull/183))
+
 ## 2027.1.1 - 2027-01-01
 
 ### Dependencies
